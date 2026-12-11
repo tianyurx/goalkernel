@@ -25,8 +25,13 @@ export type ClaudeCodeConfig = { kind: "claude-code"; requestLog?: string; timeo
 
 export const SUB_SPEND_LOG = resolve(import.meta.dirname, "../../.goalkernel/subscription-spend.jsonl");
 
+/** Host-wide subscription cap, list-price USD. A local file (one number) overrides the env var, so the
+ * owner can change the cap for runs already in progress: every new call re-reads it. Default 10. */
+export const SUB_CAP_FILE = resolve(import.meta.dirname, "../../.goalkernel/sub-cap-usd");
+
 export function subCapMicro(): number {
-  const v = Number(process.env.GOALKERNEL_SUB_CAP_USD ?? "10");
+  const fromFile = existsSync(SUB_CAP_FILE) ? readFileSync(SUB_CAP_FILE, "utf8").trim() : "";
+  const v = Number(fromFile || (process.env.GOALKERNEL_SUB_CAP_USD ?? "10"));
   return Number.isFinite(v) && v > 0 ? Math.floor(v * 1e6) : 0;
 }
 

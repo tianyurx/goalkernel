@@ -1,4 +1,4 @@
-# GoalKernel
+<p align="center"><img src="docs/assets/gk-hero.png" alt="GoalKernel: you set a signed goal, agents do the work and redesign their own system, an independent check on hidden tasks decides what is promoted" width="100%"></p>
 
 **Goal-Driven Intelligence Evolution.** Give the system a goal, a budget and a set of permissions. AI agents then decide how to do the work, how to organise themselves and which models to use, and they redesign the system that does the work. A small trusted kernel makes sure every step is allowed, paid for, recoverable and independently checked.
 
@@ -11,70 +11,12 @@
 
 ---
 
-## The idea in one picture
-
-```mermaid
-flowchart LR
-  H["Human: goal, budget, permissions, acceptance criteria (signed)"] --> K
-  subgraph K["GoalKernel: small, trusted, deterministic"]
-    L["hierarchical budget ledger"]; P["permission narrowing"]; S["sandbox"]; E["append-only events and crash recovery"]
-  end
-  K --> A["Root agent (any model)"]
-  A -->|spawn and fund| B["child agents and child kernels"]
-  B -->|results and changesets| A
-  A -->|proposes| G["next-generation system G(n+1)"]
-  G -->|sealed hidden tasks, independent evaluator| V{"better on quality, speed and cost?"}
-  V -->|yes: promoted| A
-  V -->|no: archived with its evidence| X["lineage archive (git)"]
-```
-
-Most agent frameworks fix the architecture (planner, router, critic) and let a model fill in the blanks. GoalKernel does the opposite:
-
-- **Fixed and trusted (kernel code):** budgets, permissions, isolation, lifecycle, persistence and evaluation. These are deterministic, tested, and no model can change them.
-- **Free and evolvable (AI decides):** which model to use and at what effort, whether to delegate and to whom, prompts, skills, tools, agent organisation, and the evolution method itself.
-
-## Core principles
-
-| Principle | What it means in practice |
-|---|---|
-| **Intelligence is a resource, not an identity** | An agent's identity, goal, memory, permissions and budget are independent of the model running it. Any agent can call `list_models`, `set_model` and `set_effort` to switch, escalate or downgrade mid-task. There is no hidden router. |
-| **Intelligence economics** | Agents see measured capability, latency and price for every model, and they optimise cost and time across their whole subtree rather than per call. A cheap model that fails three times costs more than a strong one that succeeds once. |
-| **Minimum mechanism, maximum emergence** | The kernel provides only primitives: 14 syscalls today, with memory and skill calls specified for later. Roles such as planner, reviewer or researcher appear as goals that agents give each other, not as modules. |
-| **Capability evolution and pruning** | Experience becomes skills, and skills become tools. Unused or harmful capability is merged, archived or removed. Every change is reversible and regression-tested. |
-| **Self-bootstrapping** | The system that builds games also designs its own successor: G0 → G1 → G2. Each generation must beat its parent on unseen tasks under equal resources. |
-| **Trust is code, not prose** | Messages, model output, web pages, memory and skills may all carry malicious instructions. Permissions come only from signed grants. Candidate code never runs on the host. |
-
-## v1.5: Goal-Driven Intelligence Evolution
-
-The current spec ([DESIGN.md §25](DESIGN.md), in Chinese) treats the whole system as one function:
-
-```
-evolve(seed, goal, resources, constraints)
-```
-
-- **Seed:** any viable starting point: an existing coding agent, a model, a harness, a library of earlier work. Minimalism is something the system can optimise towards, not a required starting point.
-- **Goal:** a versioned, signed external contract. It is not a prompt and not a module.
-- **Resources and constraints:** a hierarchical budget, a deadline, model and tool allowlists, and non-negotiable safety rules.
-
-**Goals are contracts.** A goal contract has an objective, metrics with thresholds and a frozen rubric version, stop conditions, and a reference to an immutable signed authorisation (Ed25519). Goal types combine:
-
-| Type | Ends when |
-|---|---|
-| Reach | an independent evaluator confirms the threshold |
-| Maintain | the authorised period ends, holding the threshold throughout |
-| Optimize | the budget is spent improving a metric |
-| Evolve | the deadline passes, while domain capability keeps growing |
-| Bootstrap | the deadline passes, while the productivity of building successors keeps growing |
-
-What the kernel guarantees for goals (all covered by tests):
-- Only the owner's key can authorise or revise a root goal. Each authorisation is single-use and bound to a contract hash and a revision.
-- Sub-goals are ordinary child runs. They cannot widen permissions, budget or deadline.
-- Pausing stops new model turns, and in-flight calls settle normally. Resuming re-checks signatures, revocation, deadline and remaining budget. Restarts never double-dispatch or double-charge.
-- **Only an evaluator-signed evaluation against the current revision can complete a goal.** Unsigned or stale evaluations are kept as untrusted evidence, and the agent's own opinion of its work never counts.
-
-**How "the system got better" is measured.** Development tasks are public. A sealed hidden set is written by independent agents that the developing agents can never read. The comparison plan is **preregistered** before any hidden run ([docs/rd/preregistration-g0-g1-hidden.md](docs/rd/preregistration-g0-g1-hidden.md)). A new generation is promoted only if, on hidden tasks, mean quality improves with a paired bootstrap 95% CI above zero, **and** the qualified rate is not lower, **and** qualified games per build-hour are not lower. Failed experiments are kept and reported ([docs/failures/](docs/failures/)).
-
 ## Results so far (preliminary)
+
+<p align="center"><img src="docs/assets/gk-results.png" alt="G0 baseline vs AI-designed G1 on the same game task: 0 of 14 vs 7 of 8 qualified, mean quality 34 vs 98, median build 129 s vs 67 s" width="100%"></p>
+
+<details>
+<summary><b>Numbers, caveats and data</b></summary>
 
 These results come from the development run of 2026-12-11 on this repo's mini-game benchmark. Every row is in [docs/results/2026-12-11-dev.jsonl](docs/results/2026-12-11-dev.jsonl).
 
@@ -87,6 +29,8 @@ These results come from the development run of 2026-12-11 on this repo's mini-ga
 - G0 and G1 differ in both model and method, so this table does not show which change mattered. The hidden-set comparison therefore also runs `g0-sonnet`, which is G0's method with G1's model.
 - Fresh reproduction from this public repo: `g1-clean` built *Lantern Haul* in 47 s with 2 model calls. It qualified with 32/32 checks passed and Q = 100; that row is in the same file.
 - **Not yet shown:** the preregistered comparison on the sealed hidden set (10 tasks × 3 seeds; its file hashes are committed in `benchmark/minigames/HIDDEN-MANIFEST.json`) and the G1 → G2 bootstrap run are in progress. This section will be updated with their aggregate results. Until then, treat the numbers above as a development signal, not a claim.
+
+</details>
 
 ## Quickstart
 
@@ -128,6 +72,54 @@ npm run console      # open the experiment: agent tree, the game, per-check resu
 ```
 
 Compare with the baseline by swapping in `g0-sonnet.json`, which has the same model and no self-test loop. Visual scoring (V, and therefore Q) uses a local vision model through Ollama. We use `qwen3.8:27b`; set `GOALKERNEL_VISUAL_MODEL` to change it. Without it, functional checks and "qualified" still work and Q is reported as null; it is never imputed.
+
+## How it works
+
+Most agent frameworks fix the architecture (planner, router, critic) and let a model fill in the blanks. GoalKernel does the opposite:
+
+- **Fixed and trusted (kernel code):** budgets, permissions, isolation, lifecycle, persistence and evaluation. These are deterministic, tested, and no model can change them.
+- **Free and evolvable (AI decides):** which model to use and at what effort, whether to delegate and to whom, prompts, skills, tools, agent organisation, and the evolution method itself.
+
+### Core principles
+
+| Principle | What it means in practice |
+|---|---|
+| **Intelligence is a resource, not an identity** | An agent's identity, goal, memory, permissions and budget are independent of the model running it. Any agent can call `list_models`, `set_model` and `set_effort` to switch, escalate or downgrade mid-task. There is no hidden router. |
+| **Intelligence economics** | Agents see measured capability, latency and price for every model, and they optimise cost and time across their whole subtree rather than per call. A cheap model that fails three times costs more than a strong one that succeeds once. |
+| **Minimum mechanism, maximum emergence** | The kernel provides only primitives: 14 syscalls today, with memory and skill calls specified for later. Roles such as planner, reviewer or researcher appear as goals that agents give each other, not as modules. |
+| **Capability evolution and pruning** | Experience becomes skills, and skills become tools. Unused or harmful capability is merged, archived or removed. Every change is reversible and regression-tested. |
+| **Self-bootstrapping** | The system that builds games also designs its own successor: G0 → G1 → G2. Each generation must beat its parent on unseen tasks under equal resources. |
+| **Trust is code, not prose** | Messages, model output, web pages, memory and skills may all carry malicious instructions. Permissions come only from signed grants. Candidate code never runs on the host. |
+
+## v1.5: Goal-Driven Intelligence Evolution
+
+The current spec ([DESIGN.md §25](DESIGN.md), in Chinese) treats the whole system as one function:
+
+```
+evolve(seed, goal, resources, constraints)
+```
+
+- **Seed:** any viable starting point: an existing coding agent, a model, a harness, a library of earlier work. Minimalism is something the system can optimise towards, not a required starting point.
+- **Goal:** a versioned, signed external contract. It is not a prompt and not a module.
+- **Resources and constraints:** a hierarchical budget, a deadline, model and tool allowlists, and non-negotiable safety rules.
+
+**Goals are contracts.** A goal contract has an objective, metrics with thresholds and a frozen rubric version, stop conditions, and a reference to an immutable signed authorisation (Ed25519). Goal types combine:
+
+| Type | Ends when |
+|---|---|
+| Reach | an independent evaluator confirms the threshold |
+| Maintain | the authorised period ends, holding the threshold throughout |
+| Optimize | the budget is spent improving a metric |
+| Evolve | the deadline passes, while domain capability keeps growing |
+| Bootstrap | the deadline passes, while the productivity of building successors keeps growing |
+
+What the kernel guarantees for goals (all covered by tests):
+- Only the owner's key can authorise or revise a root goal. Each authorisation is single-use and bound to a contract hash and a revision.
+- Sub-goals are ordinary child runs. They cannot widen permissions, budget or deadline.
+- Pausing stops new model turns, and in-flight calls settle normally. Resuming re-checks signatures, revocation, deadline and remaining budget. Restarts never double-dispatch or double-charge.
+- **Only an evaluator-signed evaluation against the current revision can complete a goal.** Unsigned or stale evaluations are kept as untrusted evidence, and the agent's own opinion of its work never counts.
+
+**How "the system got better" is measured.** Development tasks are public. A sealed hidden set is written by independent agents that the developing agents can never read. The comparison plan is **preregistered** before any hidden run ([docs/rd/preregistration-g0-g1-hidden.md](docs/rd/preregistration-g0-g1-hidden.md)). A new generation is promoted only if, on hidden tasks, mean quality improves with a paired bootstrap 95% CI above zero, **and** the qualified rate is not lower, **and** qualified games per build-hour are not lower. Failed experiments are kept and reported ([docs/failures/](docs/failures/)).
 
 ## What's in the box
 

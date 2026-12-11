@@ -83,6 +83,20 @@ tools (files.write/read/list, game.check, game.test), turn limits, deadline. Kee
 - files.* in workspace "rd": COMMON.txt, briefs/ (dev tasks: ${devTasks.join(', ')}), systems/g0.json,
   systems/g1.json, prior/results.json. You may spawn child agents for parallel lines of investigation.
 
+## Evidence rules (2026-12-11; these define what counts as evidence, not how to research)
+1. Baseline first: before changing anything, bench G1 (systems/g1.json) on ALL dev tasks with seeds [1,2].
+2. Every candidate you compare is benched on ALL dev tasks (at least seed 1). Any candidate you intend to
+   deliver is benched with seeds [1,2], like the baseline.
+3. Explore at least 4 genuinely different directions (for example: a separate polish pass after the tests
+   pass; a different model or effort for one phase; reusable art/sound skill text; using the reviewer's
+   top fixes). Record each direction, its measurements and your decision in REPORT.md.
+4. Do not stop early. Stop only at the deadline, at the usage cap, or after 2 consecutive candidates fail
+   to beat the best mean Q1 so far by more than seed noise (estimate noise from the baseline's two seeds).
+5. Deliver the best measured system as final/g2.json. If nothing beats G1 beyond noise, say so plainly and
+   deliver G1 unchanged as g2 (id "g2", parent "g1-clean"): an honest null result is acceptable.
+Timing guide: a full dev bench (10 tasks) with 1 seed takes roughly 10-15 min, with 2 seeds 20-30 min, and
+costs about $0.25-0.35 per game (list-price equivalent, build + review). You have several hours.
+
 ## Limits
 Host-wide usage cap (list-price equivalent). The host is shared and busy; each bench.dev call takes minutes.
 

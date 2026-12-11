@@ -55,3 +55,17 @@ Observations:
   question: what makes the R&D agent keep investigating instead of stopping at
   "good enough"?
 - On the dev set G0 qualified 0 of 10 builds. Its local model is the binding limit.
+
+## G2 R&D on quality-v1: run meta-g2-v2 (2026-12-11, ~22:45–23:08Z)
+
+**Setup:** G1's model (cc:sonnet, effort medium) was the researcher. Rubric quality-v1. Bench parallel 2.
+
+**Results**
+- It ran for 23 minutes: 4 model turns and 2 bench.dev calls, each on 4 tasks with 1 seed. Then it delivered.
+- g2 = G1 plus a sound, visual and gameplay checklist. 4/4 qualified, Q1 89 (S 94, G 96, J 52). List cost $0.95 for 4 games.
+- g2b had a heavier polish prompt. 1/4 qualified, Q1 83, J 55. It was rejected.
+- It did not measure G1 under v1. The only G1 data point under v1 is one smoke game: moth-pairs, Q1 89, S 95, G 100, J 50. So there is no evidence that g2 beats G1.
+
+**Finding:** this repeats the G1 runs. The R&D agent stops after one or two measurements and does not use its time or budget, even when told not to trust a single seed. Shallow exploration is a property of the current researcher, not of the task. It is the main obstacle to the system improving itself.
+
+**Bottleneck it identified:** J, the model review, stays around 50. The reviewer's top fixes are an empty lower screen, richer art, distinct sounds and a win animation.
