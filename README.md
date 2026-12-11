@@ -121,6 +121,12 @@ What the kernel guarantees for goals (all covered by tests):
 
 **How "the system got better" is measured.** Development tasks are public. A sealed hidden set is written by independent agents that the developing agents can never read. The comparison plan is **preregistered** before any hidden run ([docs/rd/preregistration-g0-g1-hidden.md](docs/rd/preregistration-g0-g1-hidden.md)). A new generation is promoted only if, on hidden tasks, mean quality improves with a paired bootstrap 95% CI above zero, **and** the qualified rate is not lower, **and** qualified games per build-hour are not lower. Failed experiments are kept and reported ([docs/failures/](docs/failures/)).
 
+## How it compares
+
+<p align="center"><img src="docs/assets/gk-compare.png" alt="Capability comparison of GenericAgent, Darwin Gödel Machine, HyperAgents, Meta-Harness and GoalKernel. GoalKernel today: built and tested for minimal starting architecture, independent evaluation, unified model economics, signed goal contracts and hierarchical budget limits; first evidence for rewriting its own architecture; design goals for skill evolution, meta-evolution, seed independence, continued domain improvement and generational bootstrapping." width="100%"></p>
+
+Most self-improving agent projects focus on *how the agent changes itself*. GoalKernel's addition is the frame around that: a signed goal, a hard budget across the whole agent tree, and an evaluator the agents cannot read or influence. The marks for other projects are our reading of their public READMEs and papers, not a code-level audit. If we got one wrong, please [open an issue](https://github.com/tianyurx/goalkernel/issues).
+
 ## What's in the box
 
 | Area | Where | Notes |
@@ -136,6 +142,10 @@ What the kernel guarantees for goals (all covered by tests):
 | Mini-game benchmark | `benchmark/minigames/` | task format, browser harness, mutant calibration, quality rubric (functional, visual, playability, sound, gameplay), R&D runners |
 
 ## Roadmap
+
+<p align="center"><img src="docs/assets/gk-roadmap.png" alt="Roadmap: v2 asks whether the AI can improve how it makes games (now: G1 beats G0 on the dev set, hidden test running); v3 whether it can build a better production system (first G2 attempt: no gain yet); v4 whether the new system builds successors faster. Later directions v5 to v12 matter only if v4 holds. An illustrative chart shows three possible paths: bootstrapping works, ordinary AI-assisted R&D, bootstrapping stalls." width="100%"></p>
+
+Near-term engineering:
 
 - [x] M0 kernel, hierarchical ledger, crash recovery · M2 sandbox and workspaces · v1.5 goal contracts
 - [x] Verified browser sandbox · mini-game benchmark · AI-designed G1
@@ -155,6 +165,9 @@ We read these projects closely and reused their *ideas*. No code was imported, m
 - [ADAS / Meta Agent Search](https://github.com/ShengranHu/ADAS): meta agents that write agents.
 - [GenericAgent](https://github.com/lsdefine/GenericAgent): few primitives, skills saved from solved tasks, small context.
 - [Pi](https://github.com/earendil-works/pi): a minimal agent core and model adapters.
+- [HyperAgents](https://github.com/facebookresearch/HyperAgents): self-referential agents that also improve the procedure that improves them.
+- Also relevant: [A-Evolve](https://github.com/A-EVO-Lab/a-evolve) (agentic evolution infrastructure) and [AutoSkill](https://github.com/ECNU-ICALK/AutoSkill) (skills that grow from experience).
+- Reading lists we track: [Awesome-RSI](https://github.com/Valen-Team/Awesome-RSI), [awesome-recursive-self-improving-agents](https://github.com/D2I-ai/awesome-recursive-self-improving-agents).
 
 The design spec keeps a longer reading index of 100+ repositories (DESIGN §13 and §16), covering recursive runtimes, memory and skills, harness search, open-ended learning and infrastructure.
 

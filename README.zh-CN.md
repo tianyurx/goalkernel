@@ -121,6 +121,12 @@ evolve(seed, goal, resources, constraints)
 
 **“系统变得更好”如何衡量。** 开发任务是公开的。封闭的隐藏任务集由独立的智能体编写，开发中的智能体永远无法读取它。比较方案在任何隐藏任务运行之前就已**预先注册**（[docs/rd/preregistration-g0-g1-hidden.md](docs/rd/preregistration-g0-g1-hidden.md)）。只有当新一代在隐藏任务上的平均质量提升，且配对 bootstrap 得出的 95% 置信区间大于零，**并且**合格率不更低，**并且**每构建小时的合格游戏数不更低时，新一代才会被晋升。失败的实验会被保留并报告（[docs/failures/](docs/failures/)）。
 
+## 与其他项目的对比
+
+<p align="center"><img src="docs/assets/gk-compare-zh.png" alt="GenericAgent、Darwin Gödel Machine、HyperAgents、Meta-Harness 与 GoalKernel 的能力对比。GoalKernel 现在：极简初始架构、独立评测、统一智能经济学、签名目标契约、分层预算已实现并有测试；自主修改架构有初步证据；技能进化、元进化、种子无关性、领域持续进化、代际自举仍是设计目标。" width="100%"></p>
+
+大多数自我改进智能体项目关注的是“智能体如何改变自己”。GoalKernel 补上的是外面那一圈：签名的目标、覆盖整棵智能体树的硬预算，以及智能体无法读取或影响的独立评测。对其他项目的标注是我们对其公开 README 和论文的阅读，不是源码级核验；如有错误，欢迎[提 issue](https://github.com/tianyurx/goalkernel/issues)。
+
 ## 内容概览
 
 | 模块 | 位置 | 说明 |
@@ -136,6 +142,10 @@ evolve(seed, goal, resources, constraints)
 | 小游戏基准测试 | `benchmark/minigames/` | 任务格式、浏览器测试框架、变异体（mutant）校准、质量评分细则（功能、视觉、可玩性、声音、游戏性）、研发运行器 |
 
 ## 路线图
+
+<p align="center"><img src="docs/assets/gk-roadmap-zh.png" alt="路线图：v2 检验 AI 能否提高做小游戏的能力（现在：G1 在开发集上超过 G0，隐藏集评测进行中）；v3 检验能否研发更好的生产系统（首次 G2 尝试暂无提升）；v4 检验新系统研发后继是否更快。v5 到 v12 的方向只有在 v4 成立后才有意义。示意图展示三种可能路径：自举成功、常规 AI 辅助研发、自举停滞。" width="100%"></p>
+
+近期工程计划：
 
 - [x] M0 内核、分层账本、崩溃恢复 · M2 沙箱与工作区 · v1.5 目标合约
 - [x] 已验证的浏览器沙箱 · 小游戏基准测试 · AI 设计的 G1
@@ -155,6 +165,9 @@ evolve(seed, goal, resources, constraints)
 - [ADAS / Meta Agent Search](https://github.com/ShengranHu/ADAS)：编写智能体的元智能体。
 - [GenericAgent](https://github.com/lsdefine/GenericAgent)：原语少，从已解决的任务中保存技能，上下文小。
 - [Pi](https://github.com/earendil-works/pi)：一个极简的智能体内核和模型适配器。
+- [HyperAgents](https://github.com/facebookresearch/HyperAgents)：自指的智能体，连“如何改进自己”的方法也一起改进。
+- 同样相关：[A-Evolve](https://github.com/A-EVO-Lab/a-evolve)（智能体进化基础设施）、[AutoSkill](https://github.com/ECNU-ICALK/AutoSkill)（从经验中生长技能）。
+- 我们持续跟踪的论文清单：[Awesome-RSI](https://github.com/Valen-Team/Awesome-RSI)、[awesome-recursive-self-improving-agents](https://github.com/D2I-ai/awesome-recursive-self-improving-agents)。
 
 设计规格中保留了一份更长的阅读索引，收录 100 多个仓库（DESIGN §13 和 §16），涵盖递归运行时、记忆与技能、harness 搜索、开放式学习和基础设施。
 
