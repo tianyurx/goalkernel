@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "task": "word-ferry",
+  "family": "word-chain",
+  "difficulty": 2,
+  "reference": {
+    "passed": 34,
+    "total": 34,
+    "seconds": 54.198925149000004
+  },
+  "taskCases": 10,
+  "mutants": [
+    {
+      "mutant": "allows-nonwords.html",
+      "passed": 30,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "allows-reuse.html",
+      "passed": 30,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "loss-priority.html",
+      "passed": 28,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "no-save.html",
+      "passed": 24,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "overflow.html",
+      "passed": 32,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "rejected-spends-hop.html",
+      "passed": 32,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "save-after-win.html",
+      "passed": 32,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "undo-after-win.html",
+      "passed": 32,
+      "total": 34,
+      "caught": true
+    }
+  ],
+  "problems": [],
+  "sha256": {
+    "brief": "feea7b6b66de6c31e027859f1febadab2678717400ef03ef8954aca5750bdf83",
+    "task": "6804475ee119be8bea68a4b4db21e6ae1f68f5c50c23cc2b2cad5a51d137d376",
+    "reference": "3a1a46cf22d9392bab7b22e0e13c8482a029350ae0470dcb231200a37350f122"
+  },
+  "checkedAt": "2026-12-11T18:42:04.464Z"
+}

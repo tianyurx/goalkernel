@@ -1,0 +1,38 @@
+{
+  "id": "g1a",
+  "description": "G1 candidate: self-test loop, same model and effort as G0. Tools: files + game.check (COMMON self-check) + game.test (own tests from the brief).",
+  "models": [
+    {
+      "id": "ollama:qwen3.5:35b-a3b-coding-nvfp4",
+      "provider": "ollama",
+      "efforts": [
+        "none",
+        "low"
+      ],
+      "maxContextTokens": 131072,
+      "maxOutputTokens": 32000,
+      "toolsSupported": true,
+      "priceVersion": "local-0",
+      "inputMicroUsdPerMTok": 0,
+      "outputMicroUsdPerMTok": 0
+    }
+  ],
+  "initialModel": {
+    "modelId": "ollama:qwen3.5:35b-a3b-coding-nvfp4",
+    "effort": "none",
+    "maxOutputTokens": 24000
+  },
+  "tools": [
+    "files.write",
+    "files.read",
+    "files.list",
+    "game.check",
+    "game.test"
+  ],
+  "maySpawn": false,
+  "maxTurnsPerAgent": 24,
+  "numCtx": 131072,
+  "deadlineMinutes": 45,
+  "instructions": "Build the game described below as ONE complete standalone HTML file saved as game.html in workspace \"game\" (execute \u2192 toolId \"files.write\", input {scopeId:\"game\", path:\"game.html\", content:<whole HTML>}). Follow the shared contract and the brief exactly. Work in this order. 1) List every rule in the brief that a test could check (exact snapshot shape, controls, levels, illegal moves, undo/retry, loss, save format and validation, guides). 2) Write your own test module tests.mjs in the game.test format (see the execute tool description): exact initial snapshot, a winning tap line per level taken from the brief, and one case per rule with exact snapshot assertions. 3) Write game.html. 4) Run execute game.check {scopeId:'game'} and execute game.test {scopeId:'game', testPath:'tests.mjs'}. 5) Read the failures. Fix game.html; fix tests.mjs only when it contradicts the brief. Rewrite the whole file with files.write each time. Repeat until both pass or you are out of turns. 6) exit with a one-line summary.",
+  "adaptCalls": true
+}

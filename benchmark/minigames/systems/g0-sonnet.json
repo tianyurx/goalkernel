@@ -1,0 +1,36 @@
+{
+  "id": "g0-sonnet",
+  "description": "G0 method unchanged (one agent, write game.html once, no self-test tools, same instructions and limits); builder model replaced by cc:sonnet low effort, the model G1-clean chose. Isolates method from model choice.",
+  "models": [
+    {
+      "id": "cc:sonnet",
+      "provider": "claude-code",
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "maxContextTokens": 200000,
+      "maxOutputTokens": 32000,
+      "toolsSupported": true,
+      "priceVersion": "cc-sub-1",
+      "inputMicroUsdPerMTok": 0,
+      "outputMicroUsdPerMTok": 0
+    }
+  ],
+  "initialModel": {
+    "modelId": "cc:sonnet",
+    "effort": "low",
+    "maxOutputTokens": 24000
+  },
+  "tools": [
+    "files.write",
+    "files.read",
+    "files.list"
+  ],
+  "maySpawn": false,
+  "maxTurnsPerAgent": 8,
+  "deadlineMinutes": 30,
+  "instructions": "Build the game described below as ONE complete standalone HTML file and save it with execute \u2192 toolId \"files.write\", input {scopeId: \"game\", path: \"game.html\", content: <the whole HTML>}. Then call exit with a one-line summary. Follow the shared contract and the brief exactly."
+}

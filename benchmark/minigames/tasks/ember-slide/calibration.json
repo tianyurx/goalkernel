@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "task": "ember-slide",
+  "family": "merge-grid",
+  "difficulty": 3,
+  "reference": {
+    "passed": 36,
+    "total": 36,
+    "seconds": 32.418136307
+  },
+  "taskCases": 11,
+  "mutants": [
+    {
+      "mutant": "chain-merge.html",
+      "passed": 26,
+      "total": 36,
+      "caught": true
+    },
+    {
+      "mutant": "last-move-win-lost.html",
+      "passed": 32,
+      "total": 36,
+      "caught": true
+    },
+    {
+      "mutant": "noop-spends-move.html",
+      "passed": 32,
+      "total": 36,
+      "caught": true
+    },
+    {
+      "mutant": "save-no-validate.html",
+      "passed": 32,
+      "total": 36,
+      "caught": true
+    },
+    {
+      "mutant": "spawn-last-empty.html",
+      "passed": 18,
+      "total": 36,
+      "caught": true
+    },
+    {
+      "mutant": "spawn-no-cycle.html",
+      "passed": 28,
+      "total": 36,
+      "caught": true
+    }
+  ],
+  "problems": [],
+  "sha256": {
+    "brief": "adee155e270d21fea544b1288f9251c1f07806a0bfa5b3d5cff20d800598a5db",
+    "task": "5252533a8f6d99c7b2dc7b9a59463a0ec1d30a85705afe43f1707290ff1907fd",
+    "reference": "f2ae6a13c5a8f527128aece1b4a87115f52ec2ce9671fd3ca1dc20c857939dfc"
+  },
+  "checkedAt": "2026-12-11T18:08:28.710Z"
+}

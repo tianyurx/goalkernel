@@ -1,0 +1,331 @@
+{
+  "run": {
+    "projectId": "demo-fixture",
+    "objective": "ROOT: deliver a touch-input patch for an original grid game (fixture)",
+    "workspaceSnapshotId": "snap-fixture-0",
+    "requestedGrant": {
+      "toolIds": [
+        "artifact.put"
+      ],
+      "modelIds": [
+        "fixture:small",
+        "fixture:standard",
+        "fixture:premium"
+      ],
+      "workspace": [
+        {
+          "scopeId": "ws-root",
+          "access": "write"
+        }
+      ],
+      "memory": "none",
+      "mayDraftSkill": false,
+      "maySpawn": true,
+      "maxEffort": "high",
+      "maxDepthRemaining": 2,
+      "maxDirectChildren": 4,
+      "maxOutputTokens": 8000,
+      "deadlineAt": "2099-01-01T00:00:00Z"
+    },
+    "budget": "20000000",
+    "initialModel": {
+      "modelId": "fixture:standard",
+      "effort": "low",
+      "maxOutputTokens": 5000
+    }
+  },
+  "policy": {
+    "slots": 1
+  },
+  "models": [
+    {
+      "id": "fixture:small",
+      "provider": "fixture",
+      "efforts": [
+        "none",
+        "low"
+      ],
+      "maxContextTokens": 200000,
+      "maxOutputTokens": 4000,
+      "toolsSupported": true,
+      "priceVersion": "fx-2026-12",
+      "inputMicroUsdPerMTok": 0,
+      "outputMicroUsdPerMTok": 10000000,
+      "profile": {
+        "scores": {
+          "coding": 0.35,
+          "reasoning": 0.3,
+          "planning": 0.3,
+          "toolCalling": 0.6
+        },
+        "source": "fixture",
+        "sampleSize": 0,
+        "updatedAt": "2026-12-11T00:00:00Z"
+      }
+    },
+    {
+      "id": "fixture:standard",
+      "provider": "fixture",
+      "efforts": [
+        "none",
+        "low",
+        "medium"
+      ],
+      "maxContextTokens": 200000,
+      "maxOutputTokens": 8000,
+      "toolsSupported": true,
+      "priceVersion": "fx-2026-12",
+      "inputMicroUsdPerMTok": 0,
+      "outputMicroUsdPerMTok": 100000000,
+      "profile": {
+        "scores": {
+          "coding": 0.6,
+          "reasoning": 0.6,
+          "planning": 0.6,
+          "toolCalling": 0.8
+        },
+        "source": "fixture",
+        "sampleSize": 0,
+        "updatedAt": "2026-12-11T00:00:00Z"
+      }
+    },
+    {
+      "id": "fixture:premium",
+      "provider": "fixture",
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "maxContextTokens": 200000,
+      "maxOutputTokens": 8000,
+      "toolsSupported": true,
+      "priceVersion": "fx-2026-12",
+      "inputMicroUsdPerMTok": 0,
+      "outputMicroUsdPerMTok": 500000000,
+      "profile": {
+        "scores": {
+          "coding": 0.85,
+          "reasoning": 0.9,
+          "planning": 0.85,
+          "toolCalling": 0.9
+        },
+        "source": "fixture",
+        "sampleSize": 0,
+        "updatedAt": "2026-12-11T00:00:00Z"
+      }
+    }
+  ],
+  "gateway": {
+    "kind": "fixture",
+    "scripts": {
+      "ROOT: deliver a touch-input patch for an original grid game (fixture)": [
+        {
+          "text": "Delegating to A.",
+          "calls": [
+            {
+              "name": "spawn",
+              "args": {
+                "objective": "A: implement touch input; delegate patch generation to a sub-agent and verify it",
+                "grant": {
+                  "toolIds": [
+                    "artifact.put"
+                  ],
+                  "modelIds": [
+                    "fixture:standard"
+                  ],
+                  "workspace": [
+                    {
+                      "scopeId": "ws-root",
+                      "access": "write"
+                    }
+                  ],
+                  "memory": "none",
+                  "mayDraftSkill": false,
+                  "maySpawn": true,
+                  "maxEffort": "medium",
+                  "maxDepthRemaining": 1,
+                  "maxDirectChildren": 2,
+                  "maxOutputTokens": 6000,
+                  "deadlineAt": "2099-01-01T00:00:00Z"
+                },
+                "budget": "3000000",
+                "model": {
+                  "modelId": "fixture:standard",
+                  "effort": "low",
+                  "maxOutputTokens": 5000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "calls": [
+            {
+              "name": "wait",
+              "args": {
+                "condition": {
+                  "kind": "children",
+                  "childIds": [
+                    "$last:spawn.agentId"
+                  ],
+                  "mode": "all"
+                },
+                "timeoutMs": 60000
+              }
+            }
+          ]
+        },
+        {
+          "calls": [
+            {
+              "name": "recv",
+              "args": {
+                "limit": 10
+              }
+            }
+          ]
+        },
+        {
+          "calls": [
+            {
+              "name": "exit",
+              "args": {
+                "summary": "Root: A delivered a verified touch-input patch.",
+                "artifacts": [
+                  "$last:recv.messages.0.artifacts.0"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "A: implement touch input; delegate patch generation to a sub-agent and verify it": [
+        {
+          "calls": [
+            {
+              "name": "spawn",
+              "args": {
+                "objective": "B: produce the touch-input patch artifact and send it to the parent",
+                "grant": {
+                  "toolIds": [
+                    "artifact.put"
+                  ],
+                  "modelIds": [
+                    "fixture:standard"
+                  ],
+                  "workspace": [
+                    {
+                      "scopeId": "ws-root",
+                      "access": "read"
+                    }
+                  ],
+                  "memory": "none",
+                  "mayDraftSkill": false,
+                  "maySpawn": false,
+                  "maxEffort": "medium",
+                  "maxDepthRemaining": 0,
+                  "maxDirectChildren": 0,
+                  "maxOutputTokens": 6000,
+                  "deadlineAt": "2099-01-01T00:00:00Z"
+                },
+                "budget": "800000",
+                "model": {
+                  "modelId": "fixture:standard",
+                  "effort": "low",
+                  "maxOutputTokens": 5000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "calls": [
+            {
+              "name": "wait",
+              "args": {
+                "condition": {
+                  "kind": "children",
+                  "childIds": [
+                    "$last:spawn.agentId"
+                  ],
+                  "mode": "all"
+                },
+                "timeoutMs": 60000
+              }
+            }
+          ]
+        },
+        {
+          "text": "Reviewing B's patch.",
+          "calls": [
+            {
+              "name": "recv",
+              "args": {
+                "limit": 10
+              }
+            }
+          ],
+          "usage": {
+            "outputTokens": 4000
+          }
+        },
+        {
+          "calls": [
+            {
+              "name": "exit",
+              "args": {
+                "summary": "A: patch from B verified.",
+                "artifacts": [
+                  "$last:recv.messages.0.artifacts.0"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "B: produce the touch-input patch artifact and send it to the parent": [
+        {
+          "text": "Writing the patch.",
+          "calls": [
+            {
+              "name": "execute",
+              "args": {
+                "toolId": "artifact.put",
+                "input": {
+                  "name": "touch-input.patch",
+                  "content": "--- a/game.js\n+++ b/game.js\n+canvas.addEventListener('pointerdown', onTap);\n"
+                }
+              }
+            }
+          ],
+          "usage": {
+            "outputTokens": 2500
+          }
+        },
+        {
+          "calls": [
+            {
+              "name": "send",
+              "args": {
+                "to": "parent",
+                "body": "patch ready",
+                "artifacts": [
+                  "$last:execute.artifacts.0"
+                ]
+              }
+            },
+            {
+              "name": "exit",
+              "args": {
+                "summary": "B: patch produced."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "requestLog": "e2e-requests.jsonl",
+    "reconcile": "log"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "task": "reef-shuffle",
+  "family": "swap-match",
+  "difficulty": 4,
+  "reference": {
+    "passed": 32,
+    "total": 32,
+    "seconds": 32.636742723
+  },
+  "taskCases": 9,
+  "mutants": [
+    {
+      "mutant": "illegal-spends-move.html",
+      "passed": 30,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "loss-priority.html",
+      "passed": 26,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "no-cascade.html",
+      "passed": 20,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "no-save.html",
+      "passed": 24,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "overflow.html",
+      "passed": 30,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "refill-reversed.html",
+      "passed": 22,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "save-after-win.html",
+      "passed": 30,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "stone-matches.html",
+      "passed": 25,
+      "total": 32,
+      "caught": true
+    }
+  ],
+  "problems": [],
+  "sha256": {
+    "brief": "013b9f6041869e958979b38301a8ea524525ef23ba60ff5aef64c3f733376da8",
+    "task": "a1f66bc2a0b68675bfd1a1ed61c3529a78ade7ea7cf1c405d4d62d0ed4a8b0e2",
+    "reference": "ea5bfc96fe746a382ebed6fdf129bb5e1d3abd4122d7f95a6bf4574c546a13d3"
+  },
+  "checkedAt": "2026-12-11T18:17:42.838Z"
+}

@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "task": "moth-pairs",
+  "family": "memory-pairs",
+  "difficulty": 1,
+  "reference": {
+    "passed": 32,
+    "total": 32,
+    "seconds": 75.977451911
+  },
+  "taskCases": 9,
+  "mutants": [
+    {
+      "mutant": "faceup-tap-counts.html",
+      "passed": 26,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "leaky-snapshot.html",
+      "passed": 8,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "no-flip-back.html",
+      "passed": 22,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "save-no-validate.html",
+      "passed": 26,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "tries-per-tap.html",
+      "passed": 22,
+      "total": 32,
+      "caught": true
+    }
+  ],
+  "problems": [],
+  "sha256": {
+    "brief": "cc443c7756bf5aa3a3e31989fbd0f0796a283ea820e6fa4d5e31ef3e7f36020c",
+    "task": "f9367d449dc0c36ea6f07e198a81a4f18034490d5eb033efff1133536e650373",
+    "reference": "efde87bcf80a89901f5105a8287de009281e14cf4afe034d1fa40da2e936ff6b"
+  },
+  "checkedAt": "2026-12-11T17:57:03.584Z"
+}

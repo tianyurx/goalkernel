@@ -1,0 +1,8 @@
+node_modules/
+.goalkernel/
+*.db
+*.db-wal
+*.db-shm
+.context/
+tests/fixtures/*.jsonl
+.scratch/

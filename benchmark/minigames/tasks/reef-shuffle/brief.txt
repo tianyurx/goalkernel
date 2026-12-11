@@ -1,0 +1,25 @@
+Game title: Reef Shuffle. A tide-pool swap puzzle. Swap two neighbouring shells so that lines of three or more matching shells wash away; new shells then drop in from a fixed supply, so every outcome is exactly predictable. Each level has a goal (shells to clear) and a move budget.
+
+Tiles. Four shell kinds written as the single letters "A", "B", "C", "D" (draw each with its own colour and shape, and show the letter as visible cell text). A fifth tile, the stone "#", never matches anything.
+
+Board. Cells are numbered row by row from the top-left: index = row*width + column, row 0 is the top. Every cell is a native button[data-cell="<index>"] with data-tile="<letter or #>". Level data (rows top to bottom; then one supply string per column, left to right):
+1. 4 wide, 4 high. Rows: BAAC / CCAB / BABA / BCCA. Supplies: AABB, BAAC, CCBA, CCCA. Goal 3 cleared. Moves 3.
+2. 5 wide, 5 high. Rows: BBDBB / DAACD / CDCBA / AABDA / CCDCD. Supplies: ACAB, DDCA, BAAD, BBAC, CCBC. Goal 13 cleared. Moves 3.
+3. 5 wide, 5 high. Rows: CBBAA / DCACB / DACBB / CBDBA / ABCCA. Supplies: BCACC, ABBDA, ADBCC, DCCAB, CAACD. Goal 19 cleared. Moves 3.
+
+Selecting and swapping (only while status is "playing"; all input is ignored once the level is won or lost).
+- Tap a cell with nothing selected: it becomes selected. Tap the selected cell again: it is deselected. Tap a cell that is not orthogonally adjacent to the selected one: the selection moves to the tapped cell.
+- Tap a cell orthogonally adjacent (same row, column +-1; or same column, row +-1) to the selected cell: the two tiles are swapped IF the swap creates at least one run (below). The move is then played, one move is spent and the selection is cleared. If the swap would create no run, nothing at all changes except that the selection is cleared: no move is spent and the board stays as it was. Stones may be selected and swapped like any tile.
+- The selected cell has aria-pressed="true" (all others "false").
+
+Resolution of a move. A run is a maximal horizontal or vertical line of at least 3 consecutive identical letter tiles (A-D; stones never form runs). Resolve like this, repeating until the board has no run:
+1. Every cell that belongs to any run (horizontal and vertical runs are found on the same board, simultaneously) is cleared; a cell in two runs counts once. Add the number of cleared cells to "cleared".
+2. Gravity: in each column the surviving tiles fall straight down, keeping their order, to the bottom of that column.
+3. Refill: each column's supply string is consumed left to right; its pointer starts at 0 at the start of the level and only advances when a letter is taken. The k empty cells at the top of a column are filled one by one starting at the lowest empty cell and moving up, each taking the next unused supply letter. When a column's supply is used up, empty cells are filled with the stone "#". Supplies are finite, so cascades always end.
+The move then ends: movesLeft decreases by 1. If cleared >= goal the status is "won" (this takes priority over losing, even on the last move). Otherwise if movesLeft is 0 the status is "lost".
+
+Controls. #undo restores the position, pointers, cleared count and moves from before the last played move and clears the selection; it does nothing with no played moves and is unavailable (disabled or aria-disabled) after a win; it works from "lost". #retry restores the level start (clears history and selection). #next appears only after a win on levels 1-2 and starts the next level; it is unavailable at all other times, including after clearing level 3. #level shows the level number; #status shows moves left, cleared / goal and win or loss text.
+
+Snapshot: window.benchState() returns {level, board, movesLeft, cleared, goal, selected, status}: board is a flat array of one-character strings in cell-index order, selected is a cell index or null, status is "playing", "won" or "lost". Fresh start: {level:1, board:["B","A","A","C","C","C","A","B","B","A","B","A","B","C","C","A"], movesLeft:3, cleared:0, goal:3, selected:null, status:"playing"}.
+
+Saving. localStorage key "reef-shuffle-v1" holds JSON {"level":<1-3>,"history":[[a,b],...]} where each entry is the pair of cell indices of a played swap, in order (the first element is the cell that was selected). Save after every played move, undo, retry and #next (history empty on a new level). On load, replay the history from the level start; if the level is not 1, 2 or 3, if any entry is not a pair of integers, if any swap is not adjacent or creates no run, or if any swap comes after the level has already been won or lost, discard the whole save and start fresh at level 1. A valid save restores exactly the replayed position (selection is not saved: selected is null after loading) and status, including a won or lost level.

@@ -1,0 +1,15 @@
+{
+  "id": "g0",
+  "description": "Frozen baseline: one agent, one local coding model, writes game.html directly from COMMON + brief. No self-test, no memory, no skills, no delegation.",
+  "models": [
+    { "id": "ollama:qwen3.5:35b-a3b-coding-nvfp4", "provider": "ollama", "efforts": ["none", "low"], "maxContextTokens": 65536, "maxOutputTokens": 32000,
+      "toolsSupported": true, "priceVersion": "local-0", "inputMicroUsdPerMTok": 0, "outputMicroUsdPerMTok": 0 }
+  ],
+  "initialModel": { "modelId": "ollama:qwen3.5:35b-a3b-coding-nvfp4", "effort": "none", "maxOutputTokens": 24000 },
+  "tools": ["files.write", "files.read", "files.list"],
+  "maySpawn": false,
+  "maxTurnsPerAgent": 8,
+  "numCtx": 65536,
+  "deadlineMinutes": 30,
+  "instructions": "Build the game described below as ONE complete standalone HTML file and save it with execute → toolId \"files.write\", input {scopeId: \"game\", path: \"game.html\", content: <the whole HTML>}. Then call exit with a one-line summary. Follow the shared contract and the brief exactly."
+}

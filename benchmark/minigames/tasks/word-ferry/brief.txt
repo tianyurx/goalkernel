@@ -1,0 +1,19 @@
+Game title: Word Ferry. A word-ladder puzzle. A ferry hops from a start word to a target word; each hop changes exactly one letter and must land on a real word from the small dictionary below. Each level gives a hop budget.
+
+Dictionary. These 29 lowercase words, and only these, are accepted: cat cot cog dog dot hot hat bat bag big dig pig pit pot pat sat sit sip tip top tap cap cup pup pun sun sin tin ton.
+
+Levels (start -> target, hop budget):
+1. cat -> dog, 4 hops.
+2. cup -> tin, 5 hops.
+3. hat -> sun, 4 hops.
+
+Controls. The current word is shown as three native buttons button[data-slot="0"], [data-slot="1"], [data-slot="2"] (left to right), each showing its letter. A keyboard of native buttons button[data-letter="<x>"] shows exactly these 13 lowercase letters: a b c d g h i n o p s t u.
+- Tap a slot while status is "playing": it becomes selected; tap the selected slot again to deselect it; tap another slot to move the selection. The selected slot has aria-pressed="true", the others "false".
+- Tap a letter key while a slot is selected: the word with that slot's letter replaced is the candidate. The hop is accepted only if the candidate differs from the current word, is in the dictionary, and has not already appeared in the chain (the start word counts as already appeared). An accepted hop makes the candidate the current word, appends it to the chain, spends one hop and clears the selection. A rejected hop changes nothing at all (the selection stays) and #status says why in words. A letter key tapped with no slot selected does nothing.
+- All of the above are ignored once the level is won or lost.
+- When the current word equals the target the status is "won" (this takes priority, even if it used the last hop). Otherwise, when no hops are left the status is "lost".
+- #undo removes the last accepted hop (word, chain entry, hop spent) and clears the selection; it works from "lost", does nothing with no hops made, and is unavailable (disabled or aria-disabled) after a win. #retry restores the level start. #next appears only after a win on levels 1-2 and starts the next level; it is unavailable at all other times, including after the win on level 3. #level shows the level number. #status shows the current word, the target, the hops left and win or loss text. Also show the chain so far.
+
+Snapshot: window.benchState() returns {level, word, chain, target, movesLeft, selected, status}: word is a string, chain an array of words from the start word to the current word, selected is a slot index 0-2 or null, status is "playing", "won" or "lost". Fresh start: {level:1, word:"cat", chain:["cat"], target:"dog", movesLeft:4, selected:null, status:"playing"}.
+
+Saving. localStorage key "word-ferry-v1" holds JSON {"level":<1-3>,"history":["<slot><letter>",...]}, one string per accepted hop, for example "1o" means slot 1 replaced by "o". Save after every accepted hop, undo, retry and #next (history empty on a new level). On load, replay the history from the level start; if the level is not 1, 2 or 3, if any entry is not a string of one digit 0-2 followed by one of the 13 keyboard letters, if any hop would be rejected by the rules above, or if any hop comes after the level was already won or lost, discard the whole save and start fresh at level 1. A valid save restores exactly the replayed state (the selection is not saved: selected is null after loading), including a won or lost level.

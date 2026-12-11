@@ -1,0 +1,49 @@
+{
+  "name": "goalkernel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Goal-driven intelligence evolution: a recursive agent kernel with a hierarchical budget ledger, signed goals, sandboxed execution and sealed independent evaluation.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "goalkernel": "./bin/goalkernel.mjs"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=4 \"tests/unit/**/*.test.ts\" \"tests/property/**/*.test.ts\" \"tests/integration/**/*.test.ts\"",
+    "test:recovery": "node --disable-warning=ExperimentalWarning --test \"tests/recovery/**/*.test.ts\"",
+    "test:sandbox": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"tests/sandbox/**/*.test.ts\"",
+    "test:all": "npm run check && npm test && npm run test:recovery && npm run test:sandbox",
+    "demo": "bash examples/quickstart/demo.sh",
+    "demo:goal": "bash examples/goal-demo/demo.sh",
+    "console": "node --disable-warning=ExperimentalWarning src/console/server.ts",
+    "bench:setup": "node benchmark/minigames/setup.mjs",
+    "bench": "node --disable-warning=ExperimentalWarning benchmark/minigames/batch.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.0.2",
+    "playwright": "1.65.1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tianyurx/goalkernel.git"
+  },
+  "homepage": "https://github.com/tianyurx/goalkernel#readme",
+  "keywords": [
+    "ai-agents",
+    "multi-agent",
+    "self-improving",
+    "agent-runtime",
+    "llm",
+    "evaluation",
+    "sandbox",
+    "recursive-agents"
+  ]
+}

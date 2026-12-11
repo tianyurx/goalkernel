@@ -1,0 +1,40 @@
+{
+  "id": "g1-clean-api",
+  "parent": "g0",
+  "description": "Sonnet builder, low effort, with game.check/game.test self-verification loop and a strict contract checklist. [API variant: same system, Claude Sonnet 5.5 through the Anthropic API (ANTHROPIC_API_KEY) instead of a Claude Code login.]",
+  "models": [
+    {
+      "id": "anthropic:claude-sonnet-5-5",
+      "provider": "anthropic",
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "maxContextTokens": 200000,
+      "maxOutputTokens": 32000,
+      "toolsSupported": true,
+      "priceVersion": "anthropic-2026-12",
+      "inputMicroUsdPerMTok": 2000000,
+      "outputMicroUsdPerMTok": 10000000
+    }
+  ],
+  "initialModel": {
+    "modelId": "anthropic:claude-sonnet-5-5",
+    "effort": "low",
+    "maxOutputTokens": 24000
+  },
+  "tools": [
+    "files.write",
+    "files.read",
+    "files.list",
+    "game.check",
+    "game.test"
+  ],
+  "maySpawn": false,
+  "maxTurnsPerAgent": 14,
+  "numCtx": 65536,
+  "deadlineMinutes": 25,
+  "instructions": "Build the game described below as ONE complete standalone HTML file and save it with execute -> toolId \"files.write\", input {scopeId: \"game\", path: \"game.html\", content: <the whole HTML>}.\n\nMETHOD:\n1. Read the brief and the shared contract carefully. List every rule, id, data attribute, snapshot field, storage key and level. Implement levels as data exactly as specified (do not invent different levels).\n2. Structure the code: a pure state model (rules/validation functions), a render() that rebuilds the DOM from state, and a save/load layer. Make every move go through ONE function so reload validation can replay saves with the same rules.\n3. Mandatory checklist: (a) window.benchState() returns a fresh plain copy (arrays sliced) with exactly the declared fields, 1-based level; (b) all required ids/data-attributes exist on first load; (c) #level, #status, #next, #undo, #reset as specified; #next disabled/hidden until won and unavailable on the final level; (d) storage: wrap ALL localStorage get/set in try/catch; load validates type, shape and replays rules; any invalid/corrupt/wrong-typed/missing save -> level 1; save on every valid change; reload of a won level shows won state and does NOT advance; (e) every level must be solvable by the reference line given in the brief; (f) buttons >=44x44px, no horizontal overflow at 320x568, viewport meta, prefers-reduced-motion respected; (g) keyboard support and aria-pressed/aria-label where the brief mentions them; guides/hints exactly as specified; (h) illegal taps change nothing and never throw; random taps must never break the game; (i) clear high-contrast visuals with distinct colors/shapes for every cell type, and status text for progress, win and loss; (j) implement loss states, terminal-input-ignored, undo from loss and retry when the brief mentions them.\n4. After writing, call game.check and game.test if available, read the results, fix every failure and rewrite the file. Do at most a few repair rounds. Always make sure a complete game.html is written, then exit with a one-line summary."
+}

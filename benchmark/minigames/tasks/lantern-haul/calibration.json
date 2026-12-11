@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "task": "lantern-haul",
+  "family": "push-blocks",
+  "difficulty": 3,
+  "reference": {
+    "passed": 32,
+    "total": 32,
+    "seconds": 61.913832195
+  },
+  "taskCases": 9,
+  "mutants": [
+    {
+      "mutant": "overflow.html",
+      "passed": 30,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "push-into-crate.html",
+      "passed": 28,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "save-no-validate.html",
+      "passed": 30,
+      "total": 32,
+      "caught": true
+    },
+    {
+      "mutant": "undo-counts-as-move.html",
+      "passed": 28,
+      "total": 32,
+      "caught": true
+    }
+  ],
+  "problems": [],
+  "sha256": {
+    "brief": "5c27cbb0170c1ebad388706ba0dde730e13d4b5d358efa8ef67fbeeed3d478bc",
+    "task": "3fb04322790d4a5116c6eca6a9b52c2a1c46af736b9833af9dc9c4abb416c3e1",
+    "reference": "ce2e52fa797ad846b815eead37f6e765873d9ce49d18f750409b03a1d59dc3ff"
+  },
+  "checkedAt": "2026-12-11T17:40:47.619Z"
+}

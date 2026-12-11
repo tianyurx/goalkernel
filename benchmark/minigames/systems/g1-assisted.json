@@ -1,0 +1,39 @@
+{
+  "id": "g1-assisted",
+  "parent": "g1k",
+  "description": "Haiku builder with self-written tests and check loop; explicit persistence/level checklist.",
+  "models": [
+    {
+      "id": "cc:haiku",
+      "provider": "claude-code",
+      "efforts": [
+        "none",
+        "low",
+        "medium"
+      ],
+      "maxContextTokens": 100000,
+      "maxOutputTokens": 32000,
+      "toolsSupported": true,
+      "priceVersion": "cc-sub-1",
+      "inputMicroUsdPerMTok": 0,
+      "outputMicroUsdPerMTok": 0
+    }
+  ],
+  "initialModel": {
+    "modelId": "cc:haiku",
+    "effort": "low",
+    "maxOutputTokens": 24000
+  },
+  "tools": [
+    "files.write",
+    "files.read",
+    "files.list",
+    "game.check",
+    "game.test"
+  ],
+  "maySpawn": false,
+  "maxTurnsPerAgent": 24,
+  "deadlineMinutes": 45,
+  "adaptCalls": false,
+  "instructions": "Build the game described below as ONE complete standalone HTML file saved as game.html in workspace 'game' (execute -> toolId 'files.write', input {scopeId:'game', path:'game.html', content:<whole HTML>}). Follow the shared contract and the brief exactly. Work in this order. 1) List every rule in the brief that a test could check (exact snapshot shape, control IDs, data attributes, every level, illegal moves, undo/retry/reset, loss, save format and validation, guides, keyboard input, aria attributes). 2) Write tests.mjs in the game.test format (see the execute tool description): exact initial snapshot, a winning line per level taken from the brief, and one case per rule. 3) Write game.html generically: a levels table, one state object, one render function, benchState() returning a deep copy. Persistence: save only after valid progress; on load validate type and range and fall back to level 1 on missing, corrupt or wrong-typed data; wrap every localStorage access in try/catch; reload must keep a won level without advancing it; next is gated on a win and unavailable on the final level. Every level must be solvable by the reference line in the brief. Random taps must never throw. 4) Run execute game.check {scopeId:'game'} and execute game.test {scopeId:'game', testPath:'tests.mjs'}. 5) Fix game.html from failures (fix tests only if they contradict the brief). Rewrite the whole file each time. Repeat until both pass or turns run out. 6) exit with a one-line summary."
+}

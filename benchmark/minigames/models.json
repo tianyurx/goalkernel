@@ -1,0 +1,101 @@
+[
+  {
+    "id": "cc:haiku",
+    "provider": "claude-code",
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "maxContextTokens": 100000,
+    "maxOutputTokens": 32000,
+    "toolsSupported": true,
+    "priceVersion": "cc-sub-1",
+    "inputMicroUsdPerMTok": 0,
+    "outputMicroUsdPerMTok": 0,
+    "note": "Claude Haiku 5.5 via the operator's Claude Code login (subscription). List-price equivalent $0.10/$0.50 per MTok is logged and capped. ~250 output tok/s; thinks even at low effort.",
+    "latencyP50Ms": 26475,
+    "measured": {
+      "calls": 41,
+      "at": "2026-12-11",
+      "outputTokPerSecP50": 257,
+      "wallSecondsP50": 26,
+      "wallSecondsP90": 122,
+      "caveat": "host shared with other jobs; includes queueing and model load time"
+    }
+  },
+  {
+    "id": "cc:sonnet",
+    "provider": "claude-code",
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "maxContextTokens": 200000,
+    "maxOutputTokens": 32000,
+    "toolsSupported": true,
+    "priceVersion": "cc-sub-1",
+    "inputMicroUsdPerMTok": 0,
+    "outputMicroUsdPerMTok": 0,
+    "note": "Claude Sonnet 5.5 via Claude Code (subscription). List-price equivalent $2/$10 per MTok, 20x Haiku against the same cap.",
+    "latencyP50Ms": 7988,
+    "measured": {
+      "calls": 30,
+      "at": "2026-12-11",
+      "outputTokPerSecP50": 171,
+      "wallSecondsP50": 8,
+      "wallSecondsP90": 41,
+      "caveat": "host shared with other jobs; includes queueing and model load time"
+    }
+  },
+  {
+    "id": "ollama:qwen3.5:35b-a3b-coding-nvfp4",
+    "provider": "ollama",
+    "efforts": [
+      "none",
+      "low"
+    ],
+    "maxContextTokens": 131072,
+    "maxOutputTokens": 32000,
+    "toolsSupported": true,
+    "priceVersion": "local-0",
+    "inputMicroUsdPerMTok": 0,
+    "outputMicroUsdPerMTok": 0,
+    "note": "Local (G0 builder). $0 cash. ~25-30 output tok/s while the host is shared. Set numCtx and adaptCalls:true in the system.",
+    "latencyP50Ms": 78379,
+    "measured": {
+      "calls": 36,
+      "at": "2026-12-11",
+      "outputTokPerSecP50": 26,
+      "wallSecondsP50": 78,
+      "wallSecondsP90": 151,
+      "caveat": "host shared with other jobs; includes queueing and model load time"
+    }
+  },
+  {
+    "id": "ollama:qwen3-coder-next:latest",
+    "provider": "ollama",
+    "efforts": [
+      "none"
+    ],
+    "maxContextTokens": 131072,
+    "maxOutputTokens": 32000,
+    "toolsSupported": true,
+    "priceVersion": "local-0",
+    "inputMicroUsdPerMTok": 0,
+    "outputMicroUsdPerMTok": 0,
+    "note": "Local 80B coder. $0 cash. Slower than the 35B-a3b.",
+    "latencyP50Ms": null,
+    "measured": {
+      "calls": 0,
+      "at": "2026-12-11",
+      "outputTokPerSecP50": null,
+      "wallSecondsP50": null,
+      "wallSecondsP90": null,
+      "caveat": "host shared with other jobs; includes queueing and model load time"
+    }
+  }
+]

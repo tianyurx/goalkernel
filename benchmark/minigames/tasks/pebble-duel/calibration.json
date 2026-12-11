@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "task": "pebble-duel",
+  "family": "take-away-strategy",
+  "difficulty": 3,
+  "reference": {
+    "passed": 36,
+    "total": 36,
+    "seconds": 19.512256801
+  },
+  "taskCases": 11,
+  "mutants": [
+    {
+      "mutant": "allow-take-4.html",
+      "passed": 34,
+      "total": 36,
+      "caught": true
+    },
+    {
+      "mutant": "rival-no-finish.html",
+      "passed": 28,
+      "total": 36,
+      "caught": true
+    },
+    {
+      "mutant": "rival-takes-one.html",
+      "passed": 18,
+      "total": 36,
+      "caught": true
+    },
+    {
+      "mutant": "rival-tie-high.html",
+      "passed": 18,
+      "total": 36,
+      "caught": true
+    },
+    {
+      "mutant": "save-no-validate.html",
+      "passed": 30,
+      "total": 36,
+      "caught": true
+    }
+  ],
+  "problems": [],
+  "sha256": {
+    "brief": "a639235b5d9c3ab43bf3031182022cb90b03d648be404f8257126c96fbee7858",
+    "task": "1989163728260682e95cd262c1adfb076a4d7a7a46bcf2dcdd82331a65f14cf5",
+    "reference": "a18038fa02c713080d1ae3781fab275c26183af73ecdaa311490ffeafc3b2ee1"
+  },
+  "checkedAt": "2026-12-11T18:22:22.992Z"
+}

@@ -1,0 +1,162 @@
+{
+  "createdAt": "2026-12-11T22:40:43.532709Z",
+  "note": "sha256 of every file per hidden task (mutant file names hashed too); contents not read by the developer thread. Regenerated after pod-bloom and cove-cannon calibrated (2026-12-11 ~22:40Z).",
+  "tasks": {
+    "h1/bell-code": {
+      "calibrationOk": true,
+      "files": {
+        "brief.txt": "4d6cd8381a5a6e7d2972856e120093e43b46ee8a6ae4b3f9575cbd0e6368a5a4",
+        "calibration.json": "3a419d19584e1e7d71ce0244200046b7c593008bca9395f2ead3931c3285e4f7",
+        "mutants/31e85632d83538f8": "48290d744da79f4fc1ae25644c2a253075c41d7f32c46c7407e88e4314f29894",
+        "mutants/5ceb3e0659f49c68": "dd6dc78c4b3ab9b490cbc8ba647b55dacd704785a59c1d7f0649f38948742505",
+        "mutants/6c085c350581039b": "24a88009cf2e207e3b7353d96bf74ccd2d1bac6e8b09c84027b40a48d2d7df17",
+        "mutants/8ca69d900efa7013": "8994b7ec9fafdfe39c59521225b7e4b0f3733d70ef4459b2264d111d610f87d8",
+        "mutants/96efee27e8bd6c7b": "d31d43c5607c39724a21ef530ba88fa4671250e52a6049aeaefcbc351743c04c",
+        "mutants/d972fa61c1736f2b": "efe955cf49dc7a6913ca47e95edc1924d079442ca107d0ca8bfc66a9dcb3e756",
+        "mutants/f078bffd5e743632": "9dd1438dbb32e5bafbe23be97d494fd376a289e416db0d38e3d2ca4b3f5d1987",
+        "reference.html": "407ae3b8d5fc487c3e1aeb5d40954f28c20444baa6033ac92cf904b80ac7d66d",
+        "task.mjs": "b2badb559e59f7ec81834e75c43258c5b45f8f40d2003a4c7fe5f5a3bc7d945b"
+      }
+    },
+    "h1/mirror-lantern": {
+      "calibrationOk": true,
+      "files": {
+        "brief.txt": "c9cfd1fb6cde361d7f1317bb4a6796a5ab0c874cb48ed186b155b8d85064ec8f",
+        "calibration.json": "6318d3b6c2adafd2fddd3e1aad95e85f910f7cf9b8e2d1be1d78818943f65e88",
+        "mutants/018091eea1069e00": "5bb2e7bcc9880b7068711eb7778a2efef6acae5ebc08f74d6db97ba2d7aa5c50",
+        "mutants/0e794e6cd2e4844f": "c2fd05050df256ec80d96631034fe5a852cf46a4e2931544e9d35d4c9f993dde",
+        "mutants/3262968cb440da97": "7b7d18d886fa04b5cb002fa9d842bf15c53199a6b22f7367828f8aa77b1edb93",
+        "mutants/476e42156f773662": "30a9c4fd40b91c352b2b2c9e15d75558b6f229834053da849b254fe1d69a1996",
+        "mutants/4a4d3a02afe4330e": "0cefd9d2c01c0cdc19e7768085e47011a2092f49d76396c89ccb3158b6d24004",
+        "mutants/92a5d67893562cba": "f3d36ef381ffc4c6f4b8ea78c4a1749e6d815668d770fe388604a62b2bd38000",
+        "reference.html": "ba56535e6ecdada660dc4c90451083aea2c966c8101fbcf875175f229a4f9c39",
+        "task.mjs": "e09eb4cc7b34c3ee5ce8dc0c02892b401cc715b478f8366d8c48a669d88b5751"
+      }
+    },
+    "h1/pod-bloom": {
+      "calibrationOk": true,
+      "files": {
+        "brief.txt": "441a52a86bf331f0ba2ea1feaae3f8d8d4283b40d0f14fa196d7bb64039b910a",
+        "calibration.json": "582eccf460cde68852edd4d494ff08bdd926ca9222fdf322e93be7b01f706dec",
+        "mutants/31e85632d83538f8": "0612c7b5043ea590cbbc89c31435a1c8ee556b828d3d785646660a9ef8a547de",
+        "mutants/41515591953f0d2f": "98b5af7c1789bb8299d832a887f78b4244977c9b11ec222c7712248ee9c76b2f",
+        "mutants/53d772f1f77abb89": "5e0ff1e61088d5b0c68048061242164831f8679362d6971b36f44f8626c93c73",
+        "mutants/8c701b40008925b6": "8b8094deae112945396aa70e577c4a9ebc4fb51119b09e394737ebca46e149c7",
+        "mutants/9148c5cbe3b1cdd5": "edd4eee3634951a69d1ada73e5f1b1213177ae1fee69aa62ec5349ed9e2d379a",
+        "mutants/a2837a22f78f9504": "7b693695b2ca5b44dbf11961c5ddee9a61293dbe649efe4929042dcb045ecd26",
+        "mutants/ecbfef59e7a8e2ca": "2caf04f4ccdbc738440611993f8c64146a6b9987cf865946b809a4465f79d8ea",
+        "reference.html": "4eea74516d604525a5b09f4440fe862c5ab508f8a5d515fba5553be3efb6f1e3",
+        "task.mjs": "b33c545707f52088ce2d2d422dfc517d84d50487df9f6b34d5469e6acfc18e86"
+      }
+    },
+    "h1/syrup-pour": {
+      "calibrationOk": true,
+      "files": {
+        "brief.txt": "61423fc3973bb681acddec7d710a90984c66aebe3caab1fbee4a11a2a2d0c623",
+        "calibration.json": "61d664378352e79a7adaf5afe1cc4e5b7e82ead146269c0b40c4f8954c9cb7ab",
+        "mutants/0f1c171c73bb9fc9": "1006d1862c18ce8c4ddcf488fb95745627eb948a3c046d5fd9b67b105090f224",
+        "mutants/25fc17d90a11a5ea": "a385db7b9a7d563bfcfb9e7f887f8a714fb28a399eff3303693239313b73b646",
+        "mutants/a320d176e19030aa": "a1f260e151b8ded9e932de8eaff5a3d7a2c79277baed126220a94bf0eb8bb65b",
+        "mutants/c8e998d3b594ca88": "7c84bb8c3e5d9f66053ffe35066e161a810f2ce5aaabb7704059a8f333400716",
+        "mutants/d15920d9a30883b9": "1f33cd9ef146ae615f4bef128c9a3a8adfcf5054fd5fec63cb7e22c903645160",
+        "mutants/ef213360a9fc0280": "c6f81afe874dadfc13a1930041bd6ec29bbaaa7ed883ec0940ddac3a6a381068",
+        "reference.html": "0f3a08577b7b9ea04e9483c0f3db1a33048a7fcdbd0d328cf155bdbb71e86802",
+        "task.mjs": "9ea3213a4b0be63d4601d13fd8b7ed4c403571ceeacca6d75d712f7af5c106e7"
+      }
+    },
+    "h1/weather-vanes": {
+      "calibrationOk": true,
+      "files": {
+        "brief.txt": "adefcd0d1374a67182d8844c087ad556cdd442ec9d6b8664b99e447531695450",
+        "calibration.json": "90a99d75fbfe04ec0d21c491d48303482d4dd43c32e20c8ee4105cfa3d4cb1dc",
+        "mutants/240ada7030dff151": "e7081ae176ea8d5a8c5a3ac61250cce2ab96cad0eb1e677cc6559c0ecddd19c8",
+        "mutants/4a4d3a02afe4330e": "2a3cedbcd5b85a5291352948c6e19e098cd1c16ddd6239341b7b8240b8a028b3",
+        "mutants/8b5c4e7b6f6657fd": "1a08e1efee78d76fbf604518782c96e0d94210f279bace08e175ef3b30620d1d",
+        "mutants/9e8ef52d372a2e1e": "7845dac92075f9649b8550a5afb7e6c48dded5d24fa6775018f3154b2c00c490",
+        "mutants/b580038381d405e1": "91fb4068ca40cc6f5cdbb2336168d93e770cf938a59878ddacc6dbba8f38d5b1",
+        "mutants/bffe919a133aee93": "1a3220e67604205f1ad2f8ee54b4e774cae00748084567078077f990b74776ac",
+        "reference.html": "d6f21aad795914ebacebdb5bda3ae1ae83a8aed3bc43c3080ada9b7b668492af",
+        "task.mjs": "66441ecc136eb0c1c0550ecd217199aef06551873d4b05799bcba414375821c1"
+      }
+    },
+    "h2/cove-cannon": {
+      "calibrationOk": true,
+      "files": {
+        "brief.txt": "0e55dcb22f3c11d3325242d3448ac5e3d15f845ff011eb2fc752e7fe0b27597e",
+        "calibration.json": "2a0afd7d956b0edc2b33ae525a3ced419b70217d6bb4043920ce9dedb4890a61",
+        "mutants/307f10b069afbfd1": "4000456df7d4c5679d9e24241aad1b453d8006eeee9fb52db7dcd7bf85fc0a31",
+        "mutants/5ba91d1c92e4a38e": "0dbc102f171ba41c3dd928626a6eb5d722f32f9f1ce3668ca2e38192633dd7d0",
+        "mutants/9bc74479db9abd64": "3dd2e2c1bcb5c39f3e0c39629d797f51af4e29ced52210fc842f356082e2ee5e",
+        "mutants/9e8ef52d372a2e1e": "f7a00089a6cc2cea9a90c1f781f9fa3f0f6b5fc7887a563c98fb5b332da775bc",
+        "mutants/a44a17c59d0bc739": "45a451801d0c96f723357707e843f289847c0c53d89aa3306a193125a5e4bb29",
+        "mutants/a639e9067cbcae7f": "1c8a89bb9ff4b8a9635247b7cfde176a1cf503d10c661ec28b78642e9a4dafb8",
+        "mutants/bc953ec3be7b04cc": "d443bf2905d37833e5da87a0b972d5b414807d0cec23236fcd93d114c1e18fd5",
+        "mutants/d755e996b02baebc": "841b1cc7d32a92985bb4ee757112c80dfa61e771dd262d633ca50d7a1f291674",
+        "reference.html": "021c199f587e16a51c09bf61fea9ec9c1f1d73802491649e88c3247fafba31dc",
+        "task.mjs": "8e7348004b5e156f4b1b9c0cd72a1bc11801b077441e55c2d91d64e49550520e"
+      }
+    },
+    "h2/dock-planks": {
+      "calibrationOk": true,
+      "files": {
+        "brief.txt": "da9e6fcc6a0537d0aa6caafd39ef7e4fbb034a3aea1d1f5d215fa825086ea529",
+        "calibration.json": "97805793860444b84a4e07d692d9675f3f6572312c681d1bfccb2380406c3269",
+        "mutants/31e85632d83538f8": "7c5e5bea226184186f27103c8a48a7fb919904cf5b58052baeb2e48a5e4922b3",
+        "mutants/41ea249aa0662fe4": "df302c1e83f8b5641ef7e2d1c8b98246a9f2407f6adabf9c1290219247dcd265",
+        "mutants/7df7f407c05ada9d": "931ad5bbde11f8ce6a539d9e38ee211517d79869d929c928f35e751190de969b",
+        "mutants/81307d6a8de997a2": "1bead589ad23f6868439db104f92418b3e7fee9f9653b36aa060d412ac9794e7",
+        "mutants/c45f43542da21a84": "4a166d0e7748e4261dc9a44339dd7c4fb1b2657bbe1dd71fc179cc401056b87b",
+        "mutants/f05c03255cc95f48": "d184783a5cd8f504ba578ee090cf71e87e0cef93ffb052521602084b1010396c",
+        "mutants/fbd9ed258e3146e7": "31ec31dd62c175473f2ef1a9f2fe6fbbcd1fb50a8415a4c07b238eb67b793058",
+        "reference.html": "cad930d7be19c60b02b52b5407051f2716b8a571b82abe0cc12688d5effda1c4",
+        "task.mjs": "432fcabddc5fc30164b9f31e5c212287afd8d2d7e8c02cd2d9d3bd861a8b5a13"
+      }
+    },
+    "h2/fern-stack": {
+      "calibrationOk": true,
+      "files": {
+        "brief.txt": "cbd386db114495e7c40a7c90df6cf748f21397ea520a02f89d25cc6fbd7364da",
+        "calibration.json": "f83f119b61dcfd20e754595975c403b054f2bab48fa45ec8c235fd1077c7f724",
+        "mutants/26d14933f8b3f91a": "cd3241dfe59a6e1a4737932268bb5c4caed9faa89402bea43cbffb55a863793e",
+        "mutants/41ea249aa0662fe4": "bebe7139d5e7e47719d0a830df67bf1e24af31c0417ff3ce31ff5cc3ba8c718e",
+        "mutants/4a4d3a02afe4330e": "bef4bda99f2d561f7211d3b387006f88ff385ee5a4c7a378f2924089b42aafad",
+        "mutants/9a600b046c3916e5": "4c21cf760cc45b0e7d388b10f07d40a428fa6ab87a4c4f510da7aa5e6425ba2b",
+        "mutants/af2bd9fa295b22d0": "e5ce75c3a453503373d711988dd834439cd4480557677c47d60dd7d945544e22",
+        "mutants/f05c03255cc95f48": "b3e1e34197b814d0f74945f786e01f28e6fe427f1c0ad29c2a02838b468d1788",
+        "reference.html": "4c1e2a488c334fffeacfe42fb1f02da3509283e17f763c539784f9da8af86969",
+        "task.mjs": "60d481ecaece0511825bc11e30e92ce874236cb99595990a1f69f45c81e73081"
+      }
+    },
+    "h2/hedge-crows": {
+      "calibrationOk": true,
+      "files": {
+        "brief.txt": "f19577af43811285ac66b6cd1e2a50400985bbe0c81ac9a2803c51d8fb36296f",
+        "calibration.json": "60d33da9f92f63b944ca1922bdef5ca8a9f4f6a09cdd6f84bdbf6efc8b449a73",
+        "mutants/21406406851eaa47": "5c1f3845cbac54beb3ff35ea3aa8bf8f03e21bc0695b7ffa904d2ef8a1f10b8a",
+        "mutants/41ea249aa0662fe4": "37f8a9eb4497d3fda03929767207ce0e8491c95a5082e3e38f1b65393d254ed6",
+        "mutants/4a4d3a02afe4330e": "89fb98c9d828879d5b25037a323dc9134ea049528909b03378fff8d515213a05",
+        "mutants/5c9839ed1f1f1f65": "e754199e0ab519f05eeef83aef010599e4b5bf12837cbbc7c6bb822c0bb259ce",
+        "mutants/93fa04646b837dc3": "9fad0df01c4c603cd2f2fa234a772f17d4daab842b1635979d806a9b6d7b77c8",
+        "mutants/eee0a4878caae36b": "fd6e8c489211cba2c86a3dd83f4579bd6f96dcaf5bfd1bb9730e27f59d0ecb95",
+        "mutants/f39497fa10b5f875": "dc66db84ddd6285c5253acdc19a6d99e3a377f1964f218c86440178abb384e97",
+        "reference.html": "8627d116f20b2084a5bba61eb238825b3b5d4c2b109bda6d342a57ec5989f064",
+        "task.mjs": "8d7aa9290e81980414d2a5378330a708b89ab8dda59d0049d9e266ec045e8ce9"
+      }
+    },
+    "h2/tea-stall": {
+      "calibrationOk": true,
+      "files": {
+        "brief.txt": "b789fd03b7114b9520afd27bafc0729ec47426f1e76f9c02eed18dd80ad255cc",
+        "calibration.json": "ddf13421cad5d2f516c99fc17907b6134627ecc90c81edaa064fcca857ec3496",
+        "mutants/41ea249aa0662fe4": "eedfff4fdbd5910fe2037471a02d40cba1c783b6b0d99719274695f5193f9d0a",
+        "mutants/4a4d3a02afe4330e": "047d2d586574e606719fdf2c5f268d4a542b1d9966de3539306586ad70797662",
+        "mutants/7a9ca39dc0cfca6c": "80e4a88c44a81cd639b0e81882672551a4890972b8dbc80fabe99c0d76a94fbb",
+        "mutants/b2bfa7ae964c1827": "990d8a835da9ad268e441842bbfcf3c57e768310da0f293f8dd5a54b8162c868",
+        "mutants/ce033944b5b4adba": "0e77be305d6cd801ebf26ff5113ac234d330d29329cef4337e3fb05a14b043ac",
+        "mutants/f981c49d295ff9f9": "3bd18fdda4171256b9e5c510988e9a2ed69f555ce631afd18cd9a554d7597f05",
+        "reference.html": "2a9f678b65d134d858e808d2b74e3aa2d51c7b0c530462bf8cd394e45d4f09e7",
+        "task.mjs": "33570f9896fa5acc9dafbe592e0b44eeb94a15dff416ff17fb5210214fd0af89"
+      }
+    }
+  }
+}

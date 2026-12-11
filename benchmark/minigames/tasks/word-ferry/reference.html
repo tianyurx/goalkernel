@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Ferry</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#fdf7e8;background:#1d2b3a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#1d2b3a}
+main{width:min(100% - 20px,380px);margin:0 auto;padding:10px 0}
+header{display:flex;justify-content:space-between;align-items:baseline}
+h1{margin:0;font-size:1.5rem}
+p{margin:5px 0}
+#slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+#slots button{min-height:64px;font:800 2rem system-ui;border:3px solid #f5d98b;border-radius:12px;background:#33506b;color:#fff}
+#slots button[aria-pressed="true"]{background:#f5d98b;color:#1d2b3a;outline:3px solid #fff}
+#keys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}
+#keys button{min-height:46px;min-width:44px;font:700 1.1rem system-ui;border:2px solid #9fb8cf;border-radius:8px;background:#2c4258;color:#fff}
+.controls{display:flex;gap:6px}
+.controls button{flex:1;min-height:48px;min-width:48px;font:700 1rem system-ui;border-radius:8px;border:2px solid #f5d98b;background:#33506b;color:#fff}
+.controls button:disabled{opacity:.5}
+#status{min-height:4.2em;font-size:.95rem}
+#chain{font-size:.9rem;color:#cfe0f0}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Word Ferry</h1><p>Level <strong id="level">1</strong> / 3</p></header>
+<p>Change one letter per hop to reach the target.</p>
+<div id="slots"><button type="button" data-slot="0"></button><button type="button" data-slot="1"></button><button type="button" data-slot="2"></button></div>
+<div id="keys"></div>
+<p id="chain"></p>
+<p id="status" role="status"></p>
+<div class="controls"><button id="undo" type="button">Undo</button><button id="retry" type="button">Retry</button><button id="next" type="button" hidden>Next</button></div>
+</main>
+<script>
+(function(){
+var KEY='word-ferry-v1';
+var DICT='cat cot cog dog dot hot hat bat bag big dig pig pit pot pat sat sit sip tip top tap cap cup pup pun sun sin tin ton'.split(' ');
+var LETTERS='a b c d g h i n o p s t u'.split(' ');
+var LEVELS=[{start:'cat',target:'dog',budget:4},{start:'cup',target:'tin',budget:5},{start:'hat',target:'sun',budget:4}];
+var level=1,history=[],chain,selected=null,note='';
+function lv(){return LEVELS[level-1];}
+function movesLeft(){return lv().budget-(chain.length-1);}
+function word(){return chain[chain.length-1];}
+function status(){return word()===lv().target?'won':(movesLeft()<=0?'lost':'playing');}
+function candidate(slot,ch){var w=word();return w.slice(0,slot)+ch+w.slice(slot+1);}
+function why(slot,ch){var c=candidate(slot,ch);
+ if(c===word())return 'That letter is already there.';
+ if(DICT.indexOf(c)<0)return c+' is not in the dictionary.';
+ if(chain.indexOf(c)>=0)return c+' was already used.';return '';}
+function replay(lvl,hist){level=lvl;chain=[lv().start];
+ for(var i=0;i<hist.length;i++){if(status()!=='playing')return false;var h=hist[i];
+  if(typeof h!=='string'||!/^[0-2][a-z]$/.test(h)||LETTERS.indexOf(h[1])<0)return false;
+  var s=+h[0],ch=h[1];if(why(s,ch))return false;chain.push(candidate(s,ch));}
+ return true;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({level:level,history:history}));}catch(e){}}
+function load(){try{var raw=localStorage.getItem(KEY);if(!raw)return false;var d=JSON.parse(raw);
+ if(!d||!Number.isInteger(d.level)||d.level<1||d.level>3||!Array.isArray(d.history))return false;
+ if(!replay(d.level,d.history))return false;history=d.history.slice();return true;}catch(e){return false;}}
+function start(l){level=l;history=[];chain=[lv().start];selected=null;note='';}
+var keys=document.getElementById('keys');
+LETTERS.forEach(function(l){var b=document.createElement('button');b.type='button';b.setAttribute('data-letter',l);b.textContent=l;keys.appendChild(b);});
+var slots=document.querySelectorAll('[data-slot]');
+function render(){var st=status(),w=word();
+ for(var i=0;i<3;i++){slots[i].textContent=w[i];slots[i].setAttribute('aria-pressed',selected===i?'true':'false');}
+ document.getElementById('level').textContent=level;
+ document.getElementById('chain').textContent='Chain: '+chain.join(' → ');
+ var m='Word '+w+' → target '+lv().target+' · Hops left '+movesLeft();
+ if(st==='won')m+=' — You reached '+lv().target+'!'+(level<3?' Tap Next.':' All crossings done.');
+ else if(st==='lost')m+=' — Out of hops. Undo or Retry.';
+ else if(note)m+=' — '+note;
+ document.getElementById('status').textContent=m;
+ document.getElementById('undo').disabled=history.length===0||st==='won';
+ document.getElementById('next').hidden=!(st==='won'&&level<3);}
+Array.prototype.forEach.call(slots,function(b,i){b.addEventListener('click',function(){if(status()!=='playing')return;note='';selected=selected===i?null:i;render();});});
+keys.addEventListener('click',function(e){var b=e.target.closest('button[data-letter]');if(!b||status()!=='playing'||selected===null)return;
+ var ch=b.getAttribute('data-letter'),r=why(selected,ch);
+ if(r){note=r;render();return;}
+ history.push(selected+ch);chain.push(candidate(selected,ch));selected=null;note='';save();render();});
+document.getElementById('undo').addEventListener('click',function(){if(!history.length||status()==='won')return;history.pop();chain.pop();selected=null;note='';save();render();});
+document.getElementById('retry').addEventListener('click',function(){start(level);save();render();});
+document.getElementById('next').addEventListener('click',function(){if(status()!=='won'||level>=3)return;start(level+1);save();render();});
+window.benchState=function(){return{level:level,word:word(),chain:chain.slice(),target:lv().target,movesLeft:movesLeft(),selected:selected,status:status()};};
+start(1);if(!load())start(1);render();
+})();
+</script>
+</body>
+</html>

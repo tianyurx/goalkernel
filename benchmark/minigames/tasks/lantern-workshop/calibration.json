@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "task": "lantern-workshop",
+  "family": "turn-management",
+  "difficulty": 3,
+  "reference": {
+    "passed": 34,
+    "total": 34,
+    "seconds": 27.610949638
+  },
+  "taskCases": 10,
+  "mutants": [
+    {
+      "mutant": "illegal-spends-turn.html",
+      "passed": 30,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "loss-priority.html",
+      "passed": 28,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "no-save.html",
+      "passed": 24,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "no-upkeep.html",
+      "passed": 20,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "oil-check-off.html",
+      "passed": 30,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "overflow.html",
+      "passed": 32,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "press-gives-3-oil.html",
+      "passed": 24,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "save-after-win.html",
+      "passed": 32,
+      "total": 34,
+      "caught": true
+    },
+    {
+      "mutant": "undo-after-win.html",
+      "passed": 32,
+      "total": 34,
+      "caught": true
+    }
+  ],
+  "problems": [],
+  "sha256": {
+    "brief": "4b4aff9ea0550173948c0cb9147f45fc88885f1a57b9c9dfc4093d36d9df55de",
+    "task": "797e65fa6cd7ed5bb7321e88bdd74be4ff454a8ced6e0e94807b820b3b4b0292",
+    "reference": "5fce94aee50eaa3c547f3a6204d2195e94bdc375c652bf7575a5ef61e3833240"
+  },
+  "checkedAt": "2026-12-11T18:56:49.182Z"
+}

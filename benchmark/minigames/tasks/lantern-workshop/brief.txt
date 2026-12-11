@@ -1,0 +1,23 @@
+Game title: Lantern Workshop. A small turn-based management puzzle. In a paper-lantern workshop you gather wood, press lamp oil and build lanterns. Each turn you pick exactly one of four actions with exact effects. Reach the lantern target before the turns run out, and never let the oil run dry.
+
+Resources: oil, wood, lamps. Each level also has a target number of lamps and a number of turns.
+
+Actions (native buttons button[data-action="<name>"]; each button's label also shows its effect in words):
+- chop:      wood +3, oil -1
+- press:     wood -1, oil +4
+- scavenge:  wood +1, oil +1
+- build:     wood -2, oil -1, lamps +1
+
+Turn resolution. Choosing an action applies its effect, then upkeep: oil -1. The turn counter decreases by 1. An action is illegal, and is completely ignored (nothing changes, no turn is spent), if applying its effect alone (before upkeep) would make wood negative or would leave oil below 1. Mark an illegal action with aria-disabled="true" (the button may stay focusable; its other state is aria-disabled="false"). Illegal actions are also ignored when tapped anyway.
+After upkeep: if lamps >= target the level is "won" (this takes priority over every loss, including oil 0 or no turns left); otherwise if oil is 0 or no turns are left the level is "lost"; otherwise it is still "playing". All action input is ignored once the level is won or lost.
+
+Levels (starting oil, wood, lamps 0; target; turns):
+1. oil 5, wood 3, target 1 lamp, 3 turns.
+2. oil 4, wood 0, target 2 lamps, 6 turns.
+3. oil 4, wood 2, target 3 lamps, 7 turns.
+
+Other controls. #undo reverts the last accepted action (all resources and turns); it works from "lost", does nothing with no actions taken, and is unavailable (disabled or aria-disabled) after a win. #retry restores the level start. #next appears only after a win on levels 1-2 and starts the next level; it is unavailable at all other times, including after the win on level 3. #level shows the level number. #status shows the resources, target, turns left, and win or loss text (say whether the oil ran out or the turns did).
+
+Snapshot: window.benchState() returns {level, turnsLeft, oil, wood, lamps, target, status} with status "playing", "won" or "lost". Fresh start: {level:1, turnsLeft:3, oil:5, wood:3, lamps:0, target:1, status:"playing"}.
+
+Saving. localStorage key "lantern-workshop-v1" holds JSON {"level":<1-3>,"history":["<action name>",...]}, one entry per accepted action in order. Save after every accepted action, undo, retry and #next (history empty on a new level). On load, replay the history from the level start; if the level is not 1, 2 or 3, if any entry is not one of the four action names, if any action would be illegal at that point, or if any action comes after the level was already won or lost, discard the whole save and start fresh at level 1. A valid save restores exactly the replayed state, including a won or lost level.

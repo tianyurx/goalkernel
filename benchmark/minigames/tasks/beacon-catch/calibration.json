@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "task": "beacon-catch",
+  "family": "timing-action",
+  "difficulty": 4,
+  "reference": {
+    "passed": 38,
+    "total": 38,
+    "seconds": 125.81616964199999
+  },
+  "taskCases": 12,
+  "mutants": [
+    {
+      "mutant": "drop-remainder.html",
+      "passed": 34,
+      "total": 38,
+      "caught": true
+    },
+    {
+      "mutant": "exclusive-zone.html",
+      "passed": 22,
+      "total": 38,
+      "caught": true
+    },
+    {
+      "mutant": "loss-priority.html",
+      "passed": 36,
+      "total": 38,
+      "caught": true
+    },
+    {
+      "mutant": "no-bounce.html",
+      "passed": 28,
+      "total": 38,
+      "caught": true
+    },
+    {
+      "mutant": "no-save.html",
+      "passed": 32,
+      "total": 38,
+      "caught": true
+    },
+    {
+      "mutant": "overflow.html",
+      "passed": 36,
+      "total": 38,
+      "caught": true
+    },
+    {
+      "mutant": "save-after-lost.html",
+      "passed": 36,
+      "total": 38,
+      "caught": true
+    },
+    {
+      "mutant": "step-six.html",
+      "passed": 32,
+      "total": 38,
+      "caught": true
+    },
+    {
+      "mutant": "step-while-running.html",
+      "passed": 36,
+      "total": 38,
+      "caught": true
+    }
+  ],
+  "problems": [],
+  "sha256": {
+    "brief": "ae6cbbfee06f7759a9bf255d0c19a7d478203589351255fb4d57a9196c0f292a",
+    "task": "c98035a1f9a3f7c5d132c4b79a39f3655b9aea0856b77e25f3c3b3faf93af83b",
+    "reference": "cda8286fdbf2c96dd75ab9d46dfd008a6dbed645eff524d53cbd414bece64707"
+  },
+  "checkedAt": "2026-12-11T19:43:01.713Z"
+}

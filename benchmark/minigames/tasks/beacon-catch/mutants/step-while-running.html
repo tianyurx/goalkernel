@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beacon Catch</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#eaf6ff;background:#0a1d33}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#0a1d33}
+main{width:min(100% - 20px,380px);margin:0 auto;padding:10px 0}
+header{display:flex;justify-content:space-between;align-items:baseline}
+h1{margin:0;font-size:1.5rem}
+p{margin:5px 0}
+#track{position:relative;height:56px;margin:12px 4px;border:2px solid #7fb4e6;border-radius:10px;background:#12365a}
+#zone{position:absolute;top:0;bottom:0;background:#ffe27a;opacity:.85;border-left:3px solid #fff;border-right:3px solid #fff}
+#marker{position:absolute;top:6px;width:14px;height:40px;margin-left:-7px;border-radius:7px;background:#fff;border:3px solid #ff6b6b}
+#hit{display:block;width:100%;min-height:72px;font:800 1.5rem system-ui;border:3px solid #ffe27a;border-radius:14px;background:#b8431f;color:#fff;margin:8px 0}
+.row{display:flex;gap:6px;margin:6px 0}
+.row button{flex:1;min-height:48px;min-width:48px;font:700 1rem system-ui;border-radius:8px;border:2px solid #7fb4e6;background:#1d4a78;color:#fff}
+.row button[aria-pressed="true"]{background:#ffe27a;color:#0a1d33}
+.row button[aria-disabled="true"]{opacity:.5}
+#status{min-height:3.5em;font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Beacon Catch</h1><p>Level <strong id="level">1</strong> / 3</p></header>
+<p>Press Hit while the marker is inside the lit zone.</p>
+<div id="track"><div id="zone"></div><div id="marker"></div></div>
+<button id="hit" type="button">Hit</button>
+<div class="row"><button id="run" type="button" aria-pressed="false">Run</button><button id="step" type="button" aria-disabled="false">Step</button></div>
+<p id="status" role="status"></p>
+<div class="row"><button id="retry" type="button">Retry</button><button id="next" type="button" hidden>Next</button></div>
+</main>
+<script>
+(function(){
+var KEY='beacon-catch-v1',STEP=20;
+var LV=[{sp:1,zones:[[10,20],[25,35]],att:4},{sp:1,zones:[[30,34],[6,10],[20,23]],att:5},{sp:2,zones:[[10,13],[30,33],[20,23]],att:4}];
+var level=1,history=[],tick=0,hits=0,att=0,running=false,acc=0,last=0,ended=null;
+function lv(){return LV[level-1];}
+function pos(n){var m=(n*lv().sp)%80;return m<=40?m:80-m;}
+function status(){return hits>=lv().zones.length?'won':(att<=0?'lost':'playing');}
+function zone(){var z=lv().zones;return status()==='won'?null:z[Math.min(hits,z.length-1)];}
+function doHit(t){var z=zone();att--;if(pos(t)>=z[0]&&pos(t)<=z[1])hits++;}
+function reset(){tick=0;hits=0;att=lv().att;running=false;acc=0;}
+function start(l){level=l;history=[];reset();}
+function replay(l,h){level=l;reset();var prev=0;for(var i=0;i<h.length;i++){if(status()!=='playing')return false;var t=h[i];
+ if(!Number.isInteger(t)||t<0||t<prev||t>1e7)return false;prev=t;doHit(t);tick=t;}return true;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({level:level,history:history}));}catch(e){}}
+function load(){try{var raw=localStorage.getItem(KEY);if(!raw)return false;var d=JSON.parse(raw);
+ if(!d||!Number.isInteger(d.level)||d.level<1||d.level>3||!Array.isArray(d.history))return false;
+ if(!replay(d.level,d.history))return false;history=d.history.slice();return true;}catch(e){return false;}}
+function advance(ms){if(status()!=='playing')return;acc+=ms;var n=Math.floor(acc/STEP);acc-=n*STEP;tick+=n;}
+function render(){var st=status(),z=zone()||lv().zones[lv().zones.length-1];
+ document.getElementById('level').textContent=level;
+ document.getElementById('marker').style.left=(pos(tick)/40*100)+'%';
+ var ze=document.getElementById('zone');ze.style.left=(z[0]/40*100)+'%';ze.style.width=((z[1]-z[0])/40*100)+'%';
+ ze.style.minWidth='4px';
+ document.getElementById('run').setAttribute('aria-pressed',running?'true':'false');
+ document.getElementById('step').setAttribute('aria-disabled',(running||st!=='playing')?'true':'false');
+ var m='Beacons '+hits+' / '+lv().zones.length+' · Attempts left '+att+' · Marker '+pos(tick);
+ if(st==='won')m+=' — All beacons caught!'+(level<3?' Tap Next.':' The harbour is lit.');
+ if(st==='lost')m+=' — Out of attempts. Tap Retry.';
+ document.getElementById('status').textContent=m;
+ document.getElementById('next').hidden=!(st==='won'&&level<3);}
+function frame(now){if(running&&status()==='playing'){acc+=Math.min(now-last,100);last=now;var n=Math.floor(acc/STEP);acc-=n*STEP;tick+=n;render();}requestAnimationFrame(frame);}
+document.getElementById('run').addEventListener('click',function(){if(status()!=='playing')return;running=!running;acc=0;last=performance.now();render();});
+document.getElementById('step').addEventListener('click',function(){if(status()!=='playing')return;tick+=5;render();});
+document.getElementById('hit').addEventListener('click',function(){if(status()!=='playing')return;doHit(tick);history.push(tick);if(status()!=='playing')running=false;save();render();});
+document.getElementById('retry').addEventListener('click',function(){start(level);save();render();});
+document.getElementById('next').addEventListener('click',function(){if(status()!=='won'||level>=3)return;start(level+1);save();render();});
+window.benchAdvance=function(ms){advance(Number(ms)||0);if(status()!=='playing')running=false;render();};
+window.benchState=function(){var z=zone();return{level:level,tick:tick,marker:pos(tick),zone:z?z.slice():null,hits:hits,goal:lv().zones.length,attemptsLeft:att,running:running,status:status()};};
+start(1);if(!load())start(1);else{tick=history.length?history[history.length-1]:0;}
+render();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

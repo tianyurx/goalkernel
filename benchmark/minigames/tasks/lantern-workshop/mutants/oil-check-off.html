@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Workshop</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#fff3e0;background:#2a1a14}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#2a1a14}
+main{width:min(100% - 20px,380px);margin:0 auto;padding:10px 0}
+header{display:flex;justify-content:space-between;align-items:baseline}
+h1{margin:0;font-size:1.5rem}
+p{margin:5px 0}
+#res{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;text-align:center}
+#res div{border:2px solid #e8b46a;border-radius:8px;padding:4px 2px;background:#3d2a20;font-size:.8rem}
+#res strong{display:block;font-size:1.4rem}
+#actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+#actions button{min-height:64px;padding:4px;font:700 .95rem system-ui;border:2px solid #ffcf86;border-radius:10px;background:#5a3a2a;color:#fff}
+#actions button small{display:block;font-weight:500;font-size:.8rem}
+#actions button[aria-disabled="true"]{opacity:.45;border-style:dashed}
+.controls{display:flex;gap:6px}
+.controls button{flex:1;min-height:48px;min-width:48px;font:700 1rem system-ui;border-radius:8px;border:2px solid #ffcf86;background:#5a3a2a;color:#fff}
+.controls button:disabled{opacity:.5}
+#status{min-height:4.5em;font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Lantern Workshop</h1><p>Level <strong id="level">1</strong> / 3</p></header>
+<div id="res"><div>Turns<strong id="rt"></strong></div><div>Oil<strong id="ro"></strong></div><div>Wood<strong id="rw"></strong></div><div>Lamps<strong id="rl"></strong></div></div>
+<div id="actions">
+<button type="button" data-action="chop">Chop<small>wood +3, oil -1</small></button>
+<button type="button" data-action="press">Press<small>wood -1, oil +4</small></button>
+<button type="button" data-action="scavenge">Scavenge<small>wood +1, oil +1</small></button>
+<button type="button" data-action="build">Build<small>wood -2, oil -1, lamps +1</small></button>
+</div>
+<p id="status" role="status"></p>
+<div class="controls"><button id="undo" type="button">Undo</button><button id="retry" type="button">Retry</button><button id="next" type="button" hidden>Next</button></div>
+</main>
+<script>
+(function(){
+var KEY='lantern-workshop-v1';
+var A={chop:[3,-1,0],press:[-1,4,0],scavenge:[1,1,0],build:[-2,-1,1]};
+var LV=[{o:5,w:3,tg:1,t:3},{o:4,w:0,tg:2,t:6},{o:4,w:2,tg:3,t:7}];
+var level=1,history=[],s;
+function lv(){return LV[level-1];}
+function fresh(){return{o:lv().o,w:lv().w,l:0,t:lv().t};}
+function stat(x){return x.l>=lv().tg?'won':((x.o<=0||x.t<=0)?'lost':'playing');}
+function step(x,a){var d=A[a];if(!d)return null;var w=x.w+d[0],o=x.o+d[1];if(w<0||o<0)return null;return{w:w,o:o-1,l:x.l+d[2],t:x.t-1};}
+function replay(lvl,hist){level=lvl;var x=fresh();for(var i=0;i<hist.length;i++){if(stat(x)!=='playing')return null;if(typeof hist[i]!=='string')return null;x=step(x,hist[i]);if(!x)return null;}return x;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({level:level,history:history}));}catch(e){}}
+function load(){try{var raw=localStorage.getItem(KEY);if(!raw)return false;var d=JSON.parse(raw);
+ if(!d||!Number.isInteger(d.level)||d.level<1||d.level>3||!Array.isArray(d.history))return false;
+ var x=replay(d.level,d.history);if(!x)return false;s=x;history=d.history.slice();return true;}catch(e){return false;}}
+function start(l){level=l;history=[];s=fresh();}
+function render(){var st=stat(s),L=lv();
+ document.getElementById('level').textContent=level;
+ document.getElementById('rt').textContent=s.t;document.getElementById('ro').textContent=s.o;document.getElementById('rw').textContent=s.w;document.getElementById('rl').textContent=s.l;
+ Array.prototype.forEach.call(document.querySelectorAll('[data-action]'),function(b){b.setAttribute('aria-disabled',(st!=='playing'||!step(s,b.getAttribute('data-action')))?'true':'false');});
+ var m='Turns left '+s.t+' · Oil '+s.o+' · Wood '+s.w+' · Lamps '+s.l+' / '+L.tg;
+ if(st==='won')m+=' — Target reached!'+(level<3?' Tap Next.':' The workshop glows.');
+ if(st==='lost')m+=s.o<=0?' — The oil ran out. Undo or Retry.':' — No turns left. Undo or Retry.';
+ document.getElementById('status').textContent=m;
+ document.getElementById('undo').disabled=!history.length||st==='won';
+ document.getElementById('next').hidden=!(st==='won'&&level<3);}
+document.getElementById('actions').addEventListener('click',function(e){var b=e.target.closest('button[data-action]');if(!b||stat(s)!=='playing')return;
+ var a=b.getAttribute('data-action'),n=step(s,a);if(!n)return;s=n;history.push(a);save();render();});
+document.getElementById('undo').addEventListener('click',function(){if(!history.length||stat(s)==='won')return;history.pop();s=replay(level,history);save();render();});
+document.getElementById('retry').addEventListener('click',function(){start(level);save();render();});
+document.getElementById('next').addEventListener('click',function(){if(stat(s)!=='won'||level>=3)return;start(level+1);save();render();});
+window.benchState=function(){return{level:level,turnsLeft:s.t,oil:s.o,wood:s.w,lamps:s.l,target:lv().tg,status:stat(s)};};
+start(1);if(!load())start(1);render();
+})();
+</script>
+</body>
+</html>

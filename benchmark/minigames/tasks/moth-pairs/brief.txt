@@ -1,0 +1,20 @@
+Game title: Moth Pairs. A quiet night-garden memory game: cards lie face down, and the player flips two at a time to find matching moth letters. Play is turn based and there are no timers at all, so a wrong pair stays visible until the player's next tap.
+
+Cards are buttons button[data-card="<i>"], i = 0, 1, 2, ... in reading order (rows of 4 cards). Each card has a letter, fixed per level (no shuffling, ever). Letters by card index:
+Level 1 (4 cards): "ABBA", that is card 0=A, 1=B, 2=B, 3=A.
+Level 2 (8 cards): "ABCDDBAC".
+Level 3 (12 cards): "ABCDEFCFADEB".
+Every letter appears on exactly two cards. A card is "down" (letter hidden, shows a placeholder such as "?"), "up" (letter visible, aria-label and text show it) or "matched" (letter visible, kept). Matched cards must look different from up cards. The letter of a down card must not be in the DOM text of the page or in the snapshot.
+
+Tap rule, applied to the tapped card i:
+1. If the level is already won, or card i is not "down" (it is "up" or "matched"), the tap is ignored and nothing changes at all.
+2. Otherwise, if exactly two unmatched cards are currently "up" (a failed pair from the previous attempt), those two are turned "down" first.
+3. Then card i is turned "up".
+4. If now exactly two cards are "up", this completes an attempt: tries increases by 1, and if the two letters are equal both cards become "matched"; if not, both stay "up" and remain visible until the next accepted tap (rule 2). With only one card up, nothing else happens.
+The level is won when every card is matched. The game cannot be lost. tries counts completed attempts of the current level (not taps).
+
+Other controls: #undo reverts the most recent accepted tap exactly (every card state and tries, including a failed pair that the reverted tap had turned down); it is unavailable (disabled) when there is nothing to undo and after the level is won. #retry resets the current level to all cards down, tries 0, empty history, at any time (including after a win). #next advances a won level to the next level, all down, and is unavailable on the final level. Matched cards, and all cards after a win, may be disabled buttons.
+
+The snapshot returned by window.benchState() is exactly {level, faces, tries, status}: faces is an array with one string per card in index order, each "down", "up" or "matched"; status is "playing" or "won". Fresh level 1: {level:1,faces:["down","down","down","down"],tries:0,status:"playing"}.
+
+Save: localStorage key moth-pairs-v1 holds JSON {level, history}, where level is the current level number and history is the array of accepted card indexes tapped on this level since its start and not undone (ignored taps are not recorded; integers). Save after every change (tap, undo, retry, next); starting a new level saves {level:<n>,history:[]}. On load, a save is valid only if level is an integer from 1 to 3, history is an array of integers, and replaying history from the exact start of that level makes every entry an accepted tap (an in-range card that is down at that moment), with none after the level is won. A valid save restores everything by that replay. Anything else (missing, malformed, out-of-range or repeated card, tap after a win, non-integer entries) starts level 1 fresh.

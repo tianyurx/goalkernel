@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Trivial</title></head>
+<body><p id="status">Tap 3 times</p><p>Level <span id="level">1</span></p>
+<button id="b" style="min-width:44px;min-height:44px">Tap</button>
+<button id="next" style="min-width:44px;min-height:44px" disabled>Next</button>
+<script>
+let st = { level: 1, taps: 0, status: 'playing' };
+const draw = () => { level.textContent = st.level; status.textContent = st.status === 'won' ? 'You won' : 'Tap ' + (3 - st.taps) + ' more'; next.disabled = !(st.status === 'won' && st.level < 3); };
+b.onclick = () => { if (st.status === 'won') return; st.taps++; if (st.taps >= 3) st.status = 'won'; draw(); };
+next.onclick = () => { st = { level: st.level + 1, taps: 0, status: 'playing' }; draw(); };
+window.benchState = () => ({ ...st });
+draw();
+</script></body></html>
